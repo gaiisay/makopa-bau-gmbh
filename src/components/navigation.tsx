@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Menu,
+  X,
+  ChevronDown,
+  Download,
+} from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -29,7 +37,7 @@ const leistungen: LeistungLink[] = [
   { name: "Speziallösungen / Abbruch", href: "/spezialloesungen-abbruch" },
   { name: "Vermietung", href: "/vermietung" },
   {
-    name: "Download",
+    name: "Unternehmensbroschüre",
     href: "/downloads/makopa-unternehmensbroschuere.pdf",
     download: "Makopa-Unternehmensbroschuere.pdf",
     ariaLabel: "Makopa-Unternehmensbroschüre als PDF herunterladen",
@@ -92,7 +100,7 @@ export function Navigation() {
                     Leistungen
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-50 gap-0.5 p-1.5">
+                    <ul className="grid w-64 gap-0.5 p-1.5">
                       {leistungen.map((item) => (
                         <li key={item.name}>
                           <NavigationMenuLink asChild>
@@ -101,9 +109,15 @@ export function Navigation() {
                               download={item.download}
                               aria-label={item.ariaLabel}
                               prefetch={item.download ? false : undefined}
-                              className="block rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                              className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
                             >
                               {item.name}
+                              {item.download ? (
+                                <Download
+                                  className="text-primary h-4 w-4 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              ) : null}
                             </Link>
                           </NavigationMenuLink>
                         </li>
@@ -188,13 +202,19 @@ export function Navigation() {
                   download={item.download}
                   aria-label={item.ariaLabel}
                   prefetch={item.download ? false : undefined}
-                  className="block py-2 text-sm text-slate-500"
+                  className="flex items-center gap-2 py-2 text-sm text-slate-500"
                   onClick={() => {
                     setMobileOpen(false);
                     setMobileLeistungenOpen(false);
                   }}
                 >
                   {item.name}
+                  {item.download ? (
+                    <Download
+                      className="text-primary h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </Link>
               ))}
             </div>
