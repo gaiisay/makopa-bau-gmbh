@@ -24,19 +24,19 @@ export const siteConfig = {
   name: "Makopa Bau GmbH",
   shortName: "Makopa Bau",
   siteUrl,
-  defaultTitle: "Makopa Bau GmbH – Bauunternehmen in Pulheim",
+  defaultTitle: "Makopa Bau GmbH – Bauunternehmen in Leverkusen",
   defaultDescription:
-    "Makopa Bau GmbH – Ihr Partner für Baustellenmanagement, Erdarbeiten, Pflasterarbeiten, Abbruch und Vermietung in Pulheim, Köln und Umgebung.",
+    "Makopa Bau GmbH – Ihr Partner für Baustellenmanagement, Erdarbeiten, Pflasterarbeiten, Abbruch und Vermietung in Leverkusen, Köln und Umgebung.",
   ogImage: defaultOgImage,
-  ogImageAlt: "Makopa Bau GmbH – Bauunternehmen in Pulheim",
+  ogImageAlt: "Makopa Bau GmbH – Bauunternehmen in Leverkusen",
   phone: "+49 2238 9356034",
   phoneDisplay: "+49 (0) 2238 9356034",
   email: "kontakt@makopa.de",
-  areaServed: "Pulheim, Köln, Rhein-Erft-Kreis und Umgebung",
+  areaServed: "Leverkusen, Köln, Pulheim, Rhein-Erft-Kreis und Umgebung",
   address: {
-    streetAddress: "Wolfhelmstr. 36",
-    addressLocality: "Pulheim",
-    postalCode: "50259",
+    streetAddress: "Ringstraße 66",
+    addressLocality: "Leverkusen",
+    postalCode: "51371",
     addressCountry: "DE",
   },
   yardAddress: {
@@ -50,11 +50,12 @@ export const siteConfig = {
 export const pageSeo = {
   home: {
     title:
-      "Bauunternehmen in Pulheim – Baustellenmanagement, Erdarbeiten und Abbruch",
+      "Bauunternehmen in Leverkusen – Baustellenmanagement, Erdarbeiten und Abbruch",
     description:
-      "Makopa Bau GmbH vereint Baustellenmanagement, Erdarbeiten, Pflasterarbeiten, Abbruch und Vermietung unter einem Dach. Qualität, Effizienz und partnerschaftliches Arbeiten aus Pulheim für die Region.",
+      "Makopa Bau GmbH vereint Baustellenmanagement, Erdarbeiten, Pflasterarbeiten, Abbruch und Vermietung unter einem Dach. Qualität, Effizienz und partnerschaftliches Arbeiten aus Leverkusen für die Region.",
     path: "/",
     keywords: [
+      "Bauunternehmen Leverkusen",
       "Bauunternehmen Pulheim",
       "Bauunternehmen Köln",
       "Baustellenmanagement",
@@ -86,7 +87,7 @@ export const pageSeo = {
   erdarbeitenAussenanlagen: {
     title: "Erdarbeiten, Pflasterarbeiten und Außenanlagen",
     description:
-      "Makopa Bau realisiert Erdarbeiten, Baugruben, Entwässerung, Pflasterarbeiten, Pflanzarbeiten und Außenanlagen strukturiert und zuverlässig. Ihr Partner für Tiefbau und Freiflächen in Pulheim und Köln.",
+      "Makopa Bau realisiert Erdarbeiten, Baugruben, Entwässerung, Pflasterarbeiten, Pflanzarbeiten und Außenanlagen strukturiert und zuverlässig. Ihr Partner für Tiefbau und Freiflächen in Leverkusen, Köln und Umgebung.",
     path: "/erdarbeiten-aussenanlagen",
     keywords: [
       "Erdarbeiten",
@@ -96,6 +97,7 @@ export const pageSeo = {
       "Baugruben",
       "Entwässerung",
       "Kanalanschlüsse",
+      "Tiefbau Leverkusen",
       "Tiefbau Pulheim",
       "Terrassenbau",
       "Wegebau",
@@ -124,7 +126,7 @@ export const pageSeo = {
     title:
       "Baustellenservices und Vermietung – Einrichtung, Geräte und Genehmigungen",
     description:
-      "Baustelleneinrichtung mieten, Genehmigungen beantragen, Vermessungskonstruktionen und Baustellengeräte nutzen. Praxisgerechte Baustellenservices von Makopa Bau aus Pulheim.",
+      "Baustelleneinrichtung mieten, Genehmigungen beantragen, Vermessungskonstruktionen und Baustellengeräte nutzen. Praxisgerechte Baustellenservices von Makopa Bau aus Leverkusen.",
     path: "/vermietung",
     keywords: [
       "Baustelleneinrichtung mieten",
@@ -144,6 +146,7 @@ export const pageSeo = {
     path: "/projekte",
     keywords: [
       "Referenzprojekte Bauunternehmen",
+      "Bauprojekte Leverkusen",
       "Bauprojekte Pulheim",
       "Bauprojekte Köln",
       "Makopa Bau Projekte",
@@ -158,7 +161,7 @@ export const pageSeo = {
     path: "/team",
     keywords: [
       "Makopa Bau Team",
-      "Bauunternehmen Pulheim Team",
+      "Bauunternehmen Leverkusen Team",
       "Geschäftsführer Marc Berger",
       "Geschäftsführer Johannes Bruns",
     ],
@@ -168,11 +171,11 @@ export const pageSeo = {
   kontakt: {
     title: "Kontakt – Jetzt Anfrage stellen",
     description:
-      "Kontaktieren Sie Makopa Bau GmbH in Pulheim: +49 (0) 2238 9356034, kontakt@makopa.de. Verwaltung in Pulheim, Betriebshof in Frechen. Wir freuen uns auf Ihre Anfrage.",
+      "Kontaktieren Sie Makopa Bau GmbH in Leverkusen: +49 (0) 2238 9356034, kontakt@makopa.de. Büro in Leverkusen, Betriebshof in Frechen. Wir freuen uns auf Ihre Anfrage.",
     path: "/kontakt",
     keywords: [
       "Makopa Bau Kontakt",
-      "Bauunternehmen Pulheim Kontakt",
+      "Bauunternehmen Leverkusen Kontakt",
       "Baustellenmanagement Anfrage",
       "Erdarbeiten Anfrage",
     ],
@@ -182,9 +185,9 @@ export const pageSeo = {
   impressum: {
     title: "Impressum",
     description:
-      "Impressum der Makopa Bau GmbH. Geschäftsführer: Marc Berger und Johannes Bruns. Sitz: Wolfhelmstr. 36, 50259 Pulheim. HRB 103782, Amtsgericht Köln.",
+      "Impressum der Makopa Bau GmbH. Geschäftsführer: Marc Berger und Johannes Bruns. Sitz: Ringstraße 66, 51371 Leverkusen. HRB 103782, Amtsgericht Köln.",
     path: "/impressum",
-    keywords: ["Impressum Makopa Bau", "Makopa Bau GmbH", "Pulheim"],
+    keywords: ["Impressum Makopa Bau", "Makopa Bau GmbH", "Leverkusen"],
     robots: {
       index: true,
       follow: false,

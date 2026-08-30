@@ -51,26 +51,24 @@ export default function ImpressumPage() {
           >
             {/* Angaben gemäß § 5 TMG */}
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Angaben gemäß § 5 TMG
               </h2>
-              <div className="space-y-1 text-muted-foreground">
-                <p className="font-semibold text-foreground">
-                  Makopa Bau GmbH
-                </p>
-                <p>Wolfhelmstr. 36</p>
-                <p>50259 Pulheim</p>
+              <div className="text-muted-foreground space-y-1">
+                <p className="text-foreground font-semibold">Makopa Bau GmbH</p>
+                <p>Ringstraße 66</p>
+                <p>51371 Leverkusen</p>
               </div>
             </div>
 
             {/* Vertreten durch */}
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Vertreten durch
               </h2>
-              <div className="space-y-1 text-muted-foreground">
+              <div className="text-muted-foreground space-y-1">
                 <p>
-                  <span className="font-medium text-foreground">
+                  <span className="text-foreground font-medium">
                     Geschäftsführer:
                   </span>{" "}
                   Marc Berger, Johannes Bruns
@@ -80,10 +78,10 @@ export default function ImpressumPage() {
 
             {/* Kontakt */}
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Kontakt
               </h2>
-              <div className="space-y-1 text-muted-foreground">
+              <div className="text-muted-foreground space-y-1">
                 <p>
                   Telefon:{" "}
                   <a
@@ -107,19 +105,19 @@ export default function ImpressumPage() {
 
             {/* Registereintrag */}
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Registereintrag
               </h2>
-              <div className="space-y-1 text-muted-foreground">
+              <div className="text-muted-foreground space-y-1">
                 <p>Eintragung im Handelsregister</p>
                 <p>
-                  <span className="font-medium text-foreground">
+                  <span className="text-foreground font-medium">
                     Registergericht:
                   </span>{" "}
                   Amtsgericht Köln
                 </p>
                 <p>
-                  <span className="font-medium text-foreground">
+                  <span className="text-foreground font-medium">
                     Handelsregisternummer:
                   </span>{" "}
                   HRB 103782
@@ -129,18 +127,18 @@ export default function ImpressumPage() {
 
             {/* Umsatzsteuer */}
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Umsatzsteuer
               </h2>
-              <div className="space-y-1 text-muted-foreground">
+              <div className="text-muted-foreground space-y-1">
                 <p>
-                  <span className="font-medium text-foreground">
+                  <span className="text-foreground font-medium">
                     Steuer-Nr.:
                   </span>{" "}
                   203/5765/1787
                 </p>
                 <p>
-                  <span className="font-medium text-foreground">
+                  <span className="text-foreground font-medium">
                     Umsatzsteuer-Identifikationsnummer gemäß § 27 a
                     Umsatzsteuergesetz:
                   </span>{" "}
@@ -151,10 +149,10 @@ export default function ImpressumPage() {
 
             {/* Haftungsausschluss */}
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Haftung für Inhalte
               </h2>
-              <p className="leading-relaxed text-muted-foreground">
+              <p className="text-muted-foreground leading-relaxed">
                 Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene
                 Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
                 verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
@@ -163,18 +161,18 @@ export default function ImpressumPage() {
                 Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
                 hinweisen. Verpflichtungen zur Entfernung oder Sperrung der
                 Nutzung von Informationen nach den allgemeinen Gesetzen bleiben
-                hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab
-                dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung
+                hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst
+                ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung
                 möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen
                 werden wir diese Inhalte umgehend entfernen.
               </p>
             </div>
 
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Haftung für Links
               </h2>
-              <p className="leading-relaxed text-muted-foreground">
+              <p className="text-muted-foreground leading-relaxed">
                 Unser Angebot enthält Links zu externen Websites Dritter, auf
                 deren Inhalte wir keinen Einfluss haben. Deshalb können wir für
                 diese fremden Inhalte auch keine Gewähr übernehmen. Für die
@@ -182,18 +180,19 @@ export default function ImpressumPage() {
                 oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten
                 wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße
                 überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der
-                Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle
-                der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte
-                einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von
-                Rechtsverletzungen werden wir derartige Links umgehend entfernen.
+                Verlinkung nicht erkennbar. Eine permanente inhaltliche
+                Kontrolle der verlinkten Seiten ist jedoch ohne konkrete
+                Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei
+                Bekanntwerden von Rechtsverletzungen werden wir derartige Links
+                umgehend entfernen.
               </p>
             </div>
 
             <div>
-              <h2 className="mb-4 text-xl font-bold text-foreground">
+              <h2 className="text-foreground mb-4 text-xl font-bold">
                 Urheberrecht
               </h2>
-              <p className="leading-relaxed text-muted-foreground">
+              <p className="text-muted-foreground leading-relaxed">
                 Die durch die Seitenbetreiber erstellten Inhalte und Werke auf
                 diesen Seiten unterliegen dem deutschen Urheberrecht. Die
                 Vervielfältigung, Bearbeitung, Verbreitung und jede Art der
@@ -211,10 +210,10 @@ export default function ImpressumPage() {
             </div>
 
             {/* Back link */}
-            <div className="border-t border-border pt-8">
+            <div className="border-border border-t pt-8">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-3"
+                className="text-primary inline-flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3"
               >
                 Zurück zur Startseite
                 <ArrowRight className="h-4 w-4" />

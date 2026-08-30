@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  ArrowRight,
-} from "lucide-react";
+import { MapPin, Phone, Mail, Clock, ArrowRight } from "lucide-react";
 
 /* ─── Colors ──────────────────────────────────────────────────── */
 const NAVY = "#1A3A63";
@@ -26,9 +20,9 @@ const contactInfo = [
   },
   {
     icon: MapPin,
-    title: "Adresse",
-    content: "Wolfhelmstr. 36\n50259 Pulheim",
-    action: "https://maps.google.com/?q=Wolfhelmstr.+36,+50259+Pulheim",
+    title: "Büro",
+    content: "Ringstraße 66\n51371 Leverkusen",
+    action: "https://maps.google.com/?q=Ringstra%C3%9Fe+66,+51371+Leverkusen",
     linkLabel: "Route planen",
   },
 ];
@@ -78,7 +72,7 @@ export default function KontaktPage() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="mb-4 text-lg font-semibold text-primary sm:text-xl"
+              className="text-primary mb-4 text-lg font-semibold sm:text-xl"
             >
               Wir freuen uns auf Ihre Anfrage
             </motion.p>
@@ -101,7 +95,7 @@ export default function KontaktPage() {
             >
               <a
                 href="mailto:kontakt@makopa.de"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:brightness-110"
+                className="bg-primary shadow-primary/30 inline-flex items-center gap-2 rounded-lg px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:brightness-110"
               >
                 <Mail className="h-4 w-4" />
                 E-Mail senden
@@ -127,10 +121,10 @@ export default function KontaktPage() {
             viewport={{ once: true }}
             className="mb-12 text-center"
           >
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            <h2 className="text-foreground mb-4 text-3xl font-bold tracking-tight md:text-4xl">
               So erreichen Sie uns
             </h2>
-            <p className="mx-auto max-w-2xl text-muted-foreground">
+            <p className="text-muted-foreground mx-auto max-w-2xl">
               Erreichen Sie uns auf dem für Sie passenden Weg.
             </p>
           </motion.div>
@@ -146,21 +140,21 @@ export default function KontaktPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="group relative block overflow-hidden rounded-xl border border-border bg-white p-6 transition-all hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50"
+                  className="group border-border relative block overflow-hidden rounded-xl border bg-white p-6 transition-all hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50"
                 >
-                  <div className="absolute top-0 right-0 left-0 h-1 bg-primary transition-all group-hover:h-1.5" />
+                  <div className="bg-primary absolute top-0 right-0 left-0 h-1 transition-all group-hover:h-1.5" />
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                      <Icon className="h-5 w-5 text-primary" />
+                    <div className="bg-primary/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl">
+                      <Icon className="text-primary h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="mb-1 text-base font-bold text-foreground">
+                      <h3 className="text-foreground mb-1 text-base font-bold">
                         {info.title}
                       </h3>
-                      <p className="text-sm whitespace-pre-line text-muted-foreground">
+                      <p className="text-muted-foreground text-sm whitespace-pre-line">
                         {info.content}
                       </p>
-                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary transition-all group-hover:gap-2">
+                      <span className="text-primary mt-2 inline-flex items-center gap-1 text-sm font-medium transition-all group-hover:gap-2">
                         {info.linkLabel}
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
@@ -176,15 +170,15 @@ export default function KontaktPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.2 }}
-              className="group relative overflow-hidden rounded-xl border border-border bg-white p-6 transition-all hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50"
+              className="group border-border relative overflow-hidden rounded-xl border bg-white p-6 transition-all hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50"
             >
-              <div className="absolute top-0 right-0 left-0 h-1 bg-primary transition-all group-hover:h-1.5" />
+              <div className="bg-primary absolute top-0 right-0 left-0 h-1 transition-all group-hover:h-1.5" />
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                  <Mail className="h-5 w-5 text-primary" />
+                <div className="bg-primary/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl">
+                  <Mail className="text-primary h-5 w-5" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="mb-3 text-base font-bold text-foreground">
+                  <h3 className="text-foreground mb-3 text-base font-bold">
                     E-Mail
                   </h3>
                   <div className="space-y-2">
@@ -193,12 +187,12 @@ export default function KontaktPage() {
                         key={item.email}
                         className="flex items-center justify-between"
                       >
-                        <span className="text-sm text-muted-foreground">
+                        <span className="text-muted-foreground text-sm">
                           {item.label}
                         </span>
                         <a
                           href={`mailto:${item.email}`}
-                          className="text-sm font-medium text-primary transition-colors hover:underline"
+                          className="text-primary text-sm font-medium transition-colors hover:underline"
                         >
                           {item.email}
                         </a>
@@ -216,46 +210,46 @@ export default function KontaktPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.3 }}
-            className="group relative mt-6 overflow-hidden rounded-xl border border-border bg-white p-6"
+            className="group border-border relative mt-6 overflow-hidden rounded-xl border bg-white p-6"
           >
-            <div className="absolute top-0 right-0 left-0 h-1 bg-primary transition-all group-hover:h-1.5" />
+            <div className="bg-primary absolute top-0 right-0 left-0 h-1 transition-all group-hover:h-1.5" />
             <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                <Clock className="h-5 w-5 text-primary" />
+              <div className="bg-primary/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl">
+                <Clock className="text-primary h-5 w-5" />
               </div>
-              <h3 className="text-base font-bold text-foreground">
+              <h3 className="text-foreground text-base font-bold">
                 Öffnungszeiten
               </h3>
             </div>
 
-            <h4 className="mb-3 text-sm font-semibold text-foreground">
+            <h4 className="text-foreground mb-3 text-sm font-semibold">
               Verwaltung
             </h4>
             <div className="space-y-3">
               {businessHours.map((item) => (
                 <div
                   key={item.day}
-                  className="flex justify-between border-b border-border pb-2 last:border-0 last:pb-0"
+                  className="border-border flex justify-between border-b pb-2 last:border-0 last:pb-0"
                 >
-                  <span className="text-sm font-medium text-foreground">
+                  <span className="text-foreground text-sm font-medium">
                     {item.day}
                   </span>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-muted-foreground text-sm">
                     {item.hours}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 border-t border-border pt-5">
-              <h4 className="mb-3 text-sm font-semibold text-foreground">
+            <div className="border-border mt-5 border-t pt-5">
+              <h4 className="text-foreground mb-3 text-sm font-semibold">
                 Baustellenbetrieb
               </h4>
               <div className="flex justify-between">
-                <span className="text-sm font-medium text-foreground">
+                <span className="text-foreground text-sm font-medium">
                   Montag – Freitag
                 </span>
-                <span className="text-sm text-muted-foreground">
+                <span className="text-muted-foreground text-sm">
                   07:00 – 17:00
                 </span>
               </div>
@@ -265,7 +259,7 @@ export default function KontaktPage() {
       </section>
 
       {/* ── Map / Standort ── */}
-      <section className="border-t border-border bg-slate-50 py-20 md:py-24">
+      <section className="border-border border-t bg-slate-50 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -273,12 +267,12 @@ export default function KontaktPage() {
             viewport={{ once: true }}
             className="mb-16 text-center"
           >
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              So finden Sie uns
+            <h2 className="text-foreground mb-4 text-3xl font-bold tracking-tight md:text-4xl">
+              Unser Betriebshof
             </h2>
-            <p className="mx-auto max-w-2xl text-muted-foreground">
-              Besuchen Sie uns in unseren Betriebshof mit Austellflächen oder vereinbaren Sie einen Termin
-              vor Ort bei Ihrem Projekt.
+            <p className="text-muted-foreground mx-auto max-w-2xl">
+              Besuchen Sie unseren Betriebshof mit Ausstellflächen oder
+              vereinbaren Sie einen Termin vor Ort bei Ihrem Projekt.
             </p>
           </motion.div>
 
@@ -287,9 +281,9 @@ export default function KontaktPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="group relative overflow-hidden rounded-xl border border-border bg-white"
+            className="group border-border relative overflow-hidden rounded-xl border bg-white"
           >
-            <div className="absolute top-0 right-0 left-0 z-10 h-1 bg-primary transition-all group-hover:h-1.5" />
+            <div className="bg-primary absolute top-0 right-0 left-0 z-10 h-1 transition-all group-hover:h-1.5" />
             <iframe
               src="https://www.google.com/maps?q=Gleueler+Stra%C3%9Fe+72,+50226+Frechen&output=embed"
               className="h-96 w-full border-0"
@@ -298,14 +292,14 @@ export default function KontaktPage() {
               referrerPolicy="no-referrer-when-downgrade"
               title="Makopa Bau GmbH Betriebshof"
             />
-            <div className="flex items-center justify-between border-t border-border px-6 py-4">
-              <p className="text-sm text-muted-foreground">
+            <div className="border-border flex items-center justify-between border-t px-6 py-4">
+              <p className="text-muted-foreground text-sm">
                 Gleueler Straße 72, 50226 Frechen
               </p>
               <Link
                 href="https://maps.google.com/?q=Gleueler+Stra%C3%9Fe+72,+50226+Frechen"
                 target="_blank"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-3"
+                className="text-primary inline-flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3"
               >
                 Route planen
                 <ArrowRight className="h-4 w-4" />

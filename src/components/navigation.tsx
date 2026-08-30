@@ -3,15 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Building,
-  Menu,
-  X,
-  ChevronDown,
-} from "lucide-react";
+import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -24,11 +16,24 @@ import { Logo } from "./logo";
 
 const NAVY_LIGHT = "#224B7A";
 
-const leistungen = [
+type LeistungLink = {
+  name: string;
+  href: string;
+  download?: string;
+  ariaLabel?: string;
+};
+
+const leistungen: LeistungLink[] = [
   { name: "Baustellenmanagement", href: "/baustellenmanagement" },
   { name: "Erdarbeiten & Außenanlagen", href: "/erdarbeiten-aussenanlagen" },
   { name: "Speziallösungen / Abbruch", href: "/spezialloesungen-abbruch" },
   { name: "Vermietung", href: "/vermietung" },
+  {
+    name: "Download",
+    href: "/downloads/makopa-unternehmensbroschuere.pdf",
+    download: "Makopa-Unternehmensbroschuere.pdf",
+    ariaLabel: "Makopa-Unternehmensbroschüre als PDF herunterladen",
+  },
 ];
 
 export function Navigation() {
@@ -58,7 +63,7 @@ export function Navigation() {
           </div>
           <div className="hidden items-center gap-1.5 md:flex">
             <MapPin className="h-3 w-3" aria-hidden="true" />
-            Wolfhelmstr. 36, 50259 Pulheim
+            Ringstraße 66, 51371 Leverkusen
           </div>
         </div>
       </div>
@@ -93,6 +98,9 @@ export function Navigation() {
                           <NavigationMenuLink asChild>
                             <Link
                               href={item.href}
+                              download={item.download}
+                              aria-label={item.ariaLabel}
+                              prefetch={item.download ? false : undefined}
                               className="block rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
                             >
                               {item.name}
@@ -177,6 +185,9 @@ export function Navigation() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  download={item.download}
+                  aria-label={item.ariaLabel}
+                  prefetch={item.download ? false : undefined}
                   className="block py-2 text-sm text-slate-500"
                   onClick={() => {
                     setMobileOpen(false);

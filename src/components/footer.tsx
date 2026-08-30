@@ -14,19 +14,20 @@ export function Footer() {
           <div>
             <Logo className="h-12" />
             <p className="mb-5 text-sm leading-relaxed">
-              Ihr zuverlässiger Partner im Handwerk. Mit über 10 Jahren Erfahrung am Bau setzen wir auf Qualität und Kundenzufriedenheit
+              Ihr zuverlässiger Partner im Handwerk. Mit über 10 Jahren
+              Erfahrung am Bau setzen wir auf Qualität und Kundenzufriedenheit
             </p>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 text-primary" />
-                Wolfhelmstr. 36, 50259 Pulheim
+                <MapPin className="text-primary h-3.5 w-3.5" />
+                Ringstraße 66, 51371 Leverkusen
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-primary" />
+                <Phone className="text-primary h-3.5 w-3.5" />
                 +49 (0) 2238 9356034
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-primary" />
+                <Mail className="text-primary h-3.5 w-3.5" />
                 kontakt@makopa.de
               </div>
             </div>
@@ -34,7 +35,7 @@ export function Footer() {
 
           {/* Business areas */}
           <div>
-            <h4 className="mb-4 text-sm font-bold tracking-wider text-primary uppercase">
+            <h4 className="text-primary mb-4 text-sm font-bold tracking-wider uppercase">
               Geschäftsbereiche
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -75,7 +76,7 @@ export function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="mb-4 text-sm font-bold tracking-wider text-primary uppercase">
+            <h4 className="text-primary mb-4 text-sm font-bold tracking-wider uppercase">
               Schnellzugriff
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -116,7 +117,7 @@ export function Footer() {
 
           {/* Hours */}
           <div>
-            <h4 className="mb-4 text-sm font-bold tracking-wider text-primary uppercase">
+            <h4 className="text-primary mb-4 text-sm font-bold tracking-wider uppercase">
               Öffnungszeiten Verwaltung
             </h4>
             <div className="space-y-2 text-sm">
@@ -129,7 +130,7 @@ export function Footer() {
                 <span>09:00 – 15:30</span>
               </div>
             </div>
-            <h4 className="mt-5 mb-4 text-sm font-bold tracking-wider text-primary uppercase">
+            <h4 className="text-primary mt-5 mb-4 text-sm font-bold tracking-wider uppercase">
               Baustellenbetrieb
             </h4>
             <div className="space-y-2 text-sm">
