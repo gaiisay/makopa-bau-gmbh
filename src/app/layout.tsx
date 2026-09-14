@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import { type Metadata, type Viewport } from "next";
 import { Source_Sans_3 } from "next/font/google";
 import { StructuredData } from "@/components/structured-data";
+import { ConsentBanner } from "@/components/privacy/consent-controls";
 import { LayoutShell } from "@/components/layout-shell";
 import { organizationSchema, rootViewport, siteConfig } from "@/lib/seo";
 
@@ -75,6 +76,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-white">
         <StructuredData data={organizationSchema} />
         <LayoutShell>{children}</LayoutShell>
+        <ConsentBanner />
       </body>
     </html>
   );

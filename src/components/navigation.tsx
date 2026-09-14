@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { captureAnalyticsEvent } from "@/lib/analytics";
 import {
   Phone,
   Mail,
@@ -48,6 +49,14 @@ export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileLeistungenOpen, setMobileLeistungenOpen] = useState(false);
 
+  const handleServiceLinkClick = (item: LeistungLink) => {
+    if (item.download) {
+      captureAnalyticsEvent("company_brochure_downloaded", {
+        placement: "navigation",
+      });
+    }
+  };
+
   return (
     <header className="fixed top-0 right-0 left-0 z-50">
       {/* Top bar — navy */}
@@ -56,6 +65,11 @@ export function Navigation() {
           <div className="flex items-center gap-6">
             <a
               href="tel:+4922389356034"
+              onClick={() =>
+                captureAnalyticsEvent("phone_contact_initiated", {
+                  placement: "navigation",
+                })
+              }
               className="flex items-center gap-1.5 transition-colors hover:text-white"
             >
               <Phone className="h-3 w-3" aria-hidden="true" />
@@ -63,6 +77,11 @@ export function Navigation() {
             </a>
             <a
               href="mailto:kontakt@makopa.de"
+              onClick={() =>
+                captureAnalyticsEvent("email_contact_initiated", {
+                  placement: "navigation",
+                })
+              }
               className="hidden items-center gap-1.5 transition-colors hover:text-white md:flex"
             >
               <Mail className="h-3 w-3" aria-hidden="true" />
@@ -109,6 +128,7 @@ export function Navigation() {
                               download={item.download}
                               aria-label={item.ariaLabel}
                               prefetch={item.download ? false : undefined}
+                              onClick={() => handleServiceLinkClick(item)}
                               className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
                             >
                               {item.name}
@@ -204,6 +224,7 @@ export function Navigation() {
                   prefetch={item.download ? false : undefined}
                   className="flex items-center gap-2 py-2 text-sm text-slate-500"
                   onClick={() => {
+                    handleServiceLinkClick(item);
                     setMobileOpen(false);
                     setMobileLeistungenOpen(false);
                   }}

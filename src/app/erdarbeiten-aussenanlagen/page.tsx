@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
-  TreePine,
   Shovel,
   Droplets,
   LayoutGrid,

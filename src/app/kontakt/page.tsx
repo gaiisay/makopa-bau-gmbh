@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { ConsentedMap } from "@/components/privacy/consented-map";
 import { motion } from "motion/react";
+import { captureAnalyticsEvent } from "@/lib/analytics";
 import { MapPin, Phone, Mail, Clock, ArrowRight } from "lucide-react";
 
 /* ─── Colors ──────────────────────────────────────────────────── */
@@ -95,6 +97,11 @@ export default function KontaktPage() {
             >
               <a
                 href="mailto:kontakt@makopa.de"
+                onClick={() =>
+                  captureAnalyticsEvent("email_contact_initiated", {
+                    placement: "contact_hero",
+                  })
+                }
                 className="bg-primary shadow-primary/30 inline-flex items-center gap-2 rounded-lg px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:brightness-110"
               >
                 <Mail className="h-4 w-4" />
@@ -102,6 +109,11 @@ export default function KontaktPage() {
               </a>
               <a
                 href="tel:+4922389356034"
+                onClick={() =>
+                  captureAnalyticsEvent("phone_contact_initiated", {
+                    placement: "contact_hero",
+                  })
+                }
                 className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-7 py-3.5 text-sm font-semibold text-white/80 transition-all hover:border-white/30 hover:bg-white/5 hover:text-white"
               >
                 <Phone className="h-4 w-4" />
@@ -136,6 +148,17 @@ export default function KontaktPage() {
                 <motion.a
                   key={info.title}
                   href={info.action}
+                  onClick={() => {
+                    if (info.title === "Telefon") {
+                      captureAnalyticsEvent("phone_contact_initiated", {
+                        placement: "contact_details",
+                      });
+                    } else {
+                      captureAnalyticsEvent("directions_requested", {
+                        placement: "contact_details",
+                      });
+                    }
+                  }}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -192,6 +215,11 @@ export default function KontaktPage() {
                         </span>
                         <a
                           href={`mailto:${item.email}`}
+                          onClick={() =>
+                            captureAnalyticsEvent("email_contact_initiated", {
+                              placement: "contact_directory",
+                            })
+                          }
                           className="text-primary text-sm font-medium transition-colors hover:underline"
                         >
                           {item.email}
@@ -284,14 +312,7 @@ export default function KontaktPage() {
             className="group border-border relative overflow-hidden rounded-xl border bg-white"
           >
             <div className="bg-primary absolute top-0 right-0 left-0 z-10 h-1 transition-all group-hover:h-1.5" />
-            <iframe
-              src="https://www.google.com/maps?q=Gleueler+Stra%C3%9Fe+72,+50226+Frechen&output=embed"
-              className="h-96 w-full border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Makopa Bau GmbH Betriebshof"
-            />
+            <ConsentedMap />
             <div className="border-border flex items-center justify-between border-t px-6 py-4">
               <p className="text-muted-foreground text-sm">
                 Gleueler Straße 72, 50226 Frechen
@@ -299,6 +320,11 @@ export default function KontaktPage() {
               <Link
                 href="https://maps.google.com/?q=Gleueler+Stra%C3%9Fe+72,+50226+Frechen"
                 target="_blank"
+                onClick={() =>
+                  captureAnalyticsEvent("directions_requested", {
+                    placement: "contact_map",
+                  })
+                }
                 className="text-primary inline-flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3"
               >
                 Route planen

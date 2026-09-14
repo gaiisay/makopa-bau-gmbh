@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Building } from "lucide-react";
+import { PrivacySettingsButton } from "./privacy/consent-controls";
+import { MapPin, Phone, Mail } from "lucide-react";
 import { Logo } from "./logo";
 
 const NAVY = "#1A3A63";
-const NAVY_LIGHT = "#224B7A";
 
 export function Footer() {
   return (
@@ -149,7 +149,8 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Makopa Bau GmbH. Alle Rechte
             vorbehalten.
           </span>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
+            <PrivacySettingsButton className="hover:text-slate-300" />
             <Link href="/impressum" className="hover:text-slate-300">
               Impressum
             </Link>

@@ -1,3 +1,11 @@
+## Analytics und Datenschutz
+
+Einrichtung der Vercel-Variablen, Consent-Verhalten, Speicherfristen und Konto-Prüfpunkte: [Betriebsdokumentation](docs/analytics-privacy.md).
+
+Kundenzugang und Kennzahlen: [PostHog-Kunden-Dashboard](docs/customer-dashboard.md).
+
+Prüfungen: `pnpm check`, `pnpm test`, `pnpm build`.
+
 # Create T3 App
 
 This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.

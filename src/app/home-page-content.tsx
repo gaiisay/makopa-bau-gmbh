@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
+import { captureAnalyticsEvent } from "@/lib/analytics";
 import {
   HardHat,
   TreePine,
@@ -12,7 +13,6 @@ import {
   ChevronRight,
   ArrowRight,
   Shovel,
-  Droplets,
   LayoutGrid,
   Hammer,
   Trash2,
@@ -150,6 +150,11 @@ export function HomePageContent() {
             >
               <Link
                 href="/kontakt"
+                onClick={() =>
+                  captureAnalyticsEvent("contact_cta_clicked", {
+                    placement: "hero",
+                  })
+                }
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:brightness-110"
               >
                 Kontakt aufnehmen
@@ -196,6 +201,12 @@ export function HomePageContent() {
                 >
                   <Link
                     href={area.href}
+                    onClick={() =>
+                      captureAnalyticsEvent("service_area_selected", {
+                        service_area: area.href.slice(1),
+                        placement: "homepage_overview",
+                      })
+                    }
                     className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white p-6 transition-all hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50"
                   >
                     <div className="absolute top-0 right-0 left-0 h-1 bg-primary transition-all group-hover:h-1.5" />
@@ -393,6 +404,11 @@ export function HomePageContent() {
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/kontakt"
+                onClick={() =>
+                  captureAnalyticsEvent("contact_cta_clicked", {
+                    placement: "homepage_consultation",
+                  })
+                }
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:brightness-110"
               >
                 Kostenlose Beratung anfragen
@@ -400,6 +416,11 @@ export function HomePageContent() {
               </Link>
               <a
                 href="tel:+4922389356034"
+                onClick={() =>
+                  captureAnalyticsEvent("phone_contact_initiated", {
+                    placement: "homepage_consultation",
+                  })
+                }
                 className="inline-flex items-center gap-2 rounded-lg border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-primary/5"
               >
                 <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
