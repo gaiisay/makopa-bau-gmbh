@@ -104,7 +104,8 @@ async function applyConsent() {
       enable_recording_console_log: false,
       session_recording: {
         maskAllInputs: true,
-        maskTextSelector: "*",
+        // Public page copy stays readable; editable and sensitive text stays masked.
+        maskTextSelector: ".ph-mask, [contenteditable]",
         blockSelector: ".ph-no-capture, iframe",
         recordHeaders: false,
         recordBody: false,

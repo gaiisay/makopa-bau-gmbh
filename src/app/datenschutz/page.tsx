@@ -177,8 +177,10 @@ export default function DatenschutzPage() {
                 Scrollverhalten. Daraus lässt sich der Besuch nachträglich
                 wiedergeben. Es handelt sich um eine Rekonstruktion der Website,
                 nicht um eine Aufnahme Ihres gesamten Bildschirms, Ihrer Kamera
-                oder Ihres Mikrofons. Texte und Eingabefelder werden vor der
-                Übertragung maskiert. Eingebettete Karten und die
+                oder Ihres Mikrofons. Öffentliche Seitentexte sind in der
+                Wiedergabe sichtbar. Eingabefelder, bearbeitbare Textbereiche und
+                als sensibel markierte Inhalte werden vor der Übertragung
+                maskiert. Eingebettete Karten und die
                 Einwilligungsoberfläche werden ausgeschlossen. Konsolenlogs
                 sowie Inhalte und Header von Netzwerkanfragen werden nicht
                 aufgezeichnet.

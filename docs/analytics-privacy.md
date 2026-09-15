@@ -18,7 +18,7 @@ PostHog lädt erst nach Einwilligung für Analytics oder Replays. Die drei Zweck
 
 Das Banner zeigt zunächst nur die Kurzbeschreibung sowie „Alle ablehnen“, „Anpassen“ und „Alle akzeptieren“. Erst „Anpassen“ öffnet die einzelnen Dienste; das Öffnen und Ändern von Schaltern allein speichert keine Einwilligung. Die Datenschutzeinstellungen über Footer oder Kartenplatzhalter öffnen direkt die Detailansicht mit der bisherigen Auswahl. Auf kleinen Bildschirmen bleiben die Aktionen beim Scrollen erreichbar.
 
-Replays: alle Eingaben und Texte maskiert; Consent-Oberfläche und iframes ausgeschlossen; keine Konsolenlogs, Netzwerk-Bodies/-Header oder Canvas-Aufzeichnungen. Analytics: pseudonyme Browserkennung, keine identifizierten Personenprofile, IP-Erfassung im SDK abgeschaltet. Die IP-Adresse ist für die Netzwerkverbindung weiterhin technisch erforderlich. Fehler aus der globalen Fehlerseite werden nur mit Analytics-Einwilligung übermittelt.
+Replays (angepasst am 15. September 2026): öffentliche Seitentexte lesbar; alle Eingaben, bearbeitbare Textbereiche (`[contenteditable]`) und als sensibel markierte Inhalte (`.ph-mask`) maskiert; Consent-Oberfläche und iframes ausgeschlossen; keine Konsolenlogs, Netzwerk-Bodies/-Header oder Canvas-Aufzeichnungen. Neue dynamische Inhalte mit Besucherdaten müssen mit `.ph-mask` maskiert oder mit `.ph-no-capture` ausgeschlossen werden. Die Änderung gilt nach dem Deployment für neue Aufzeichnungen; bereits maskierte Texte wurden nie an PostHog übertragen und lassen sich rückwirkend nicht sichtbar machen. Analytics: pseudonyme Browserkennung, keine identifizierten Personenprofile, IP-Erfassung im SDK abgeschaltet. Die IP-Adresse ist für die Netzwerkverbindung weiterhin technisch erforderlich. Fehler aus der globalen Fehlerseite werden nur mit Analytics-Einwilligung übermittelt.
 
 ## Bestätigte Speicherfristen und offene Einrichtung
 
@@ -56,7 +56,7 @@ Rechtliche Quellen: [Art. 6, 7, 13 und 15–21 DSGVO](https://eur-lex.europa.eu/
 - `pnpm check` ohne Fehler oder Warnungen; 7 automatisierte Tests erfolgreich; Produktionsbuild erfolgreich.
 - Im Browser vor Auswahl und nach Ablehnung keinerlei externe Anfragen auf der Kontaktseite, kein PostHog-Projekt-Cookie und keine Karte. Ablehnung bleibt nach Neuladen erhalten.
 - Analytics allein: Event-Übertragung HTTP 200, Recorder nicht geladen. Replay allein: `$snapshot` an `/s/` mit HTTP 200, keine Analytics-Event-Anfragen.
-- Übertragenen Replay-Payload dekomprimiert: DOM-Texte maskiert, Kontaktüberschrift nicht im Klartext enthalten.
+- Prüfung vom 14. September vor der Anpassung der Textmaskierung: übertragenen Replay-Payload dekomprimiert, DOM-Texte maskiert, Kontaktüberschrift nicht im Klartext enthalten. Seit der Anpassung sollen öffentliche Überschriften lesbar sein; Eingaben bleiben maskiert.
 - Widerruf: Projekt-Cookies und Sitzungsspeicher entfernt, nach Neustart keine PostHog-Anfragen. Google Maps lässt sich unabhängig ohne PostHog aktivieren und wieder entfernen.
 - Datenschutzseite und Einstellungen bei 390 px Bildschirmbreite visuell geprüft, kein horizontaler Überlauf.
 

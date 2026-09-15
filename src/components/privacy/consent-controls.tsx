@@ -69,7 +69,7 @@ function ConsentForm({
         <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
           {customizing
             ? "Wählen Sie aus, welche Dienste Sie zulassen möchten. Ihre Auswahl speichern wir für 180 Tage."
-            : "Mit Ihrer Zustimmung nutzen wir PostHog, um Besuche auszuwerten und Sitzungen mit maskierten Inhalten aufzuzeichnen. Google Maps zeigt Ihnen unseren Standort. Sie entscheiden, was Sie zulassen."}
+            : "Mit Ihrer Zustimmung nutzen wir PostHog, um Besuche auszuwerten und Sitzungen mit maskierten Eingaben aufzuzeichnen. Google Maps zeigt Ihnen unseren Standort. Sie entscheiden, was Sie zulassen."}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">
           Freiwillig und jederzeit über „Datenschutzeinstellungen“ widerrufbar.{" "}
@@ -104,7 +104,7 @@ function ConsentForm({
                 [
                   "replay",
                   "Sitzungen aufzeichnen",
-                  "PostHog (EU): Seitenansichten, Mausbewegungen und Scrollen nachvollziehen. Texte und Eingaben sind maskiert.",
+                  "PostHog (EU): Seitenansichten, Mausbewegungen und Scrollen nachvollziehen. Öffentliche Seitentexte sind sichtbar, Ihre Eingaben werden maskiert.",
                   !analyticsAvailable,
                 ],
                 [
