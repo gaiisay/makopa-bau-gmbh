@@ -110,7 +110,7 @@ export function HomePageContent() {
             />
 
             <motion.h1
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-6 text-5xl leading-[1.08] font-bold tracking-tight text-white sm:text-6xl lg:text-7xl"
@@ -119,7 +119,7 @@ export function HomePageContent() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
               className="mb-6 text-xl font-semibold tracking-[0.15em] text-white/90 uppercase sm:text-2xl"
@@ -132,7 +132,7 @@ export function HomePageContent() {
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-10 max-w-2xl text-lg leading-relaxed text-slate-300 md:text-xl"
@@ -143,7 +143,7 @@ export function HomePageContent() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-wrap justify-center gap-4"
@@ -174,7 +174,7 @@ export function HomePageContent() {
       <section id="leistungen" className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-16 text-center"
@@ -194,7 +194,7 @@ export function HomePageContent() {
               return (
                 <motion.div
                   key={area.title}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -261,7 +261,7 @@ export function HomePageContent() {
 
         <div className="relative mx-auto max-w-7xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -274,7 +274,7 @@ export function HomePageContent() {
 
           <div className="grid items-start gap-14 lg:grid-cols-[1fr,22rem]">
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
@@ -356,7 +356,7 @@ export function HomePageContent() {
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -387,7 +387,7 @@ export function HomePageContent() {
 
         <div className="relative mx-auto max-w-4xl px-6 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >

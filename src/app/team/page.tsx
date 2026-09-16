@@ -98,7 +98,7 @@ export default function TeamPage() {
         <div className="relative mx-auto max-w-5xl px-6 py-20 md:py-24">
           <div className="flex flex-col items-center text-center">
             <motion.h1
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-6 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
@@ -107,7 +107,7 @@ export default function TeamPage() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
               className="text-primary mb-4 text-lg font-semibold sm:text-xl"
@@ -116,7 +116,7 @@ export default function TeamPage() {
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-10 max-w-2xl text-lg leading-relaxed text-slate-300"
@@ -133,7 +133,7 @@ export default function TeamPage() {
       <section id="geschaeftsfuehrung" className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-16 text-center"
@@ -151,7 +151,7 @@ export default function TeamPage() {
             {leadership.map((leader, i) => (
               <motion.div
                 key={leader.name}
-                initial={{ opacity: 0, y: 30 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -177,7 +177,7 @@ export default function TeamPage() {
       <section className="border-border border-t bg-slate-50 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-16 text-center"
@@ -199,7 +199,7 @@ export default function TeamPage() {
                 <motion.section
                   key={group.title}
                   aria-labelledby={`team-group-${groupIndex}`}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45 }}
@@ -231,7 +231,7 @@ export default function TeamPage() {
                     {group.members.map((member, memberIndex) => (
                       <motion.div
                         key={member.name}
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={false}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{
@@ -269,7 +269,7 @@ export default function TeamPage() {
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-16 text-center"
@@ -289,7 +289,7 @@ export default function TeamPage() {
               return (
                 <motion.div
                   key={value.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}

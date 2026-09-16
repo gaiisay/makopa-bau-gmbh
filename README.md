@@ -1,3 +1,7 @@
+## SEO und Sichtbarkeit
+
+Analyse, umgesetzte Verbesserungen und nächste Schritte für Google und KI-Suchen: [SEO-Review](docs/seo-review.md).
+
 ## Analytics und Datenschutz
 
 Einrichtung der Vercel-Variablen, Consent-Verhalten, Speicherfristen und Konto-Prüfpunkte: [Betriebsdokumentation](docs/analytics-privacy.md).

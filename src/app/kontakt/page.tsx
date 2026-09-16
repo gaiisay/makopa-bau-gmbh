@@ -62,7 +62,7 @@ export default function KontaktPage() {
         <div className="relative mx-auto max-w-5xl px-6 py-20 md:py-24">
           <div className="flex flex-col items-center text-center">
             <motion.h1
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-6 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
@@ -71,7 +71,7 @@ export default function KontaktPage() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
               className="text-primary mb-4 text-lg font-semibold sm:text-xl"
@@ -80,7 +80,7 @@ export default function KontaktPage() {
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-10 max-w-2xl text-lg leading-relaxed text-slate-300"
@@ -90,7 +90,7 @@ export default function KontaktPage() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-wrap justify-center gap-4"
@@ -128,7 +128,7 @@ export default function KontaktPage() {
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-3xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-12 text-center"
@@ -159,7 +159,7 @@ export default function KontaktPage() {
                       });
                     }
                   }}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
@@ -189,7 +189,7 @@ export default function KontaktPage() {
 
             {/* E-Mail-Adressen — eine Karte */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.2 }}
@@ -234,7 +234,7 @@ export default function KontaktPage() {
 
           {/* Business Hours */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.3 }}
@@ -290,7 +290,7 @@ export default function KontaktPage() {
       <section className="border-border border-t bg-slate-50 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-16 text-center"
@@ -305,7 +305,7 @@ export default function KontaktPage() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}

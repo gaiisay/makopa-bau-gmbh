@@ -151,6 +151,7 @@ export const pageSeo = {
       "Bauprojekte Köln",
       "Makopa Bau Projekte",
     ],
+    robots: { index: false, follow: true },
     priority: 0.6,
     changeFrequency: "weekly",
   },
@@ -190,7 +191,7 @@ export const pageSeo = {
     keywords: ["Impressum Makopa Bau", "Makopa Bau GmbH", "Leverkusen"],
     robots: {
       index: true,
-      follow: false,
+      follow: true,
     },
     priority: 0.3,
     changeFrequency: "yearly",
@@ -203,7 +204,7 @@ export const pageSeo = {
     keywords: ["Datenschutzerklärung Makopa Bau"],
     robots: {
       index: false,
-      follow: false,
+      follow: true,
     },
     priority: 0.1,
     changeFrequency: "yearly",
@@ -215,7 +216,7 @@ export const pageSeo = {
     keywords: ["AGB Makopa Bau"],
     robots: {
       index: false,
-      follow: false,
+      follow: true,
     },
     priority: 0.1,
     changeFrequency: "yearly",
@@ -228,7 +229,7 @@ export function absoluteUrl(path: string) {
 
 export function createMetadata(page: PageSeoEntry): Metadata {
   return {
-    title: page.title,
+    title: { absolute: `${page.title} | ${siteConfig.name}` },
     description: page.description,
     keywords: page.keywords,
     alternates: {
@@ -256,7 +257,13 @@ export function createMetadata(page: PageSeoEntry): Metadata {
       description: page.description,
       images: [siteConfig.ogImage],
     },
-    robots: page.robots,
+    robots: page.robots ?? {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
     category: "construction",
   };
 }
@@ -274,51 +281,30 @@ export function createBreadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
+// One business entity connects the company, website and services unambiguously.
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": "GeneralContractor",
       "@id": absoluteUrl("/#organization"),
       name: siteConfig.name,
+      legalName: siteConfig.name,
       url: siteConfig.siteUrl,
-      logo: absoluteUrl("/favicon.ico"),
+      logo: absoluteUrl("/logo.svg"),
+      image: absoluteUrl(defaultOgImage),
+      description: siteConfig.defaultDescription,
       email: siteConfig.email,
       telephone: siteConfig.phone,
       areaServed: siteConfig.areaServed,
-      sameAs: [],
-    },
-    {
-      "@type": "WebSite",
-      "@id": absoluteUrl("/#website"),
-      url: siteConfig.siteUrl,
-      name: siteConfig.name,
-      inLanguage: "de-DE",
-      publisher: {
-        "@id": absoluteUrl("/#organization"),
-      },
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": absoluteUrl("/#local-business"),
-      name: siteConfig.name,
-      url: siteConfig.siteUrl,
-      image: absoluteUrl(defaultOgImage),
-      description: siteConfig.defaultDescription,
-      telephone: siteConfig.phone,
-      email: siteConfig.email,
-      address: {
-        "@type": "PostalAddress",
-        ...siteConfig.address,
-      },
-      subOrganization: {
+      address: { "@type": "PostalAddress", ...siteConfig.address },
+      location: {
         "@type": "Place",
-        name: "Betriebshof / Ausstellflächen",
-        address: {
-          "@type": "PostalAddress",
-          ...siteConfig.yardAddress,
-        },
+        "@id": absoluteUrl("/#betriebshof"),
+        name: "Makopa Bau Betriebshof / Ausstellflächen",
+        address: { "@type": "PostalAddress", ...siteConfig.yardAddress },
       },
+      // These are the published administration hours, not construction site hours.
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -332,23 +318,23 @@ export const organizationSchema = {
           opens: "09:00",
           closes: "15:30",
         },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "07:00",
-          closes: "17:00",
-        },
       ],
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          contactType: "customer service",
-          telephone: siteConfig.phone,
-          email: siteConfig.email,
-          areaServed: "DE",
-          availableLanguage: ["German"],
-        },
-      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: siteConfig.phone,
+        email: siteConfig.email,
+        availableLanguage: ["German"],
+        url: absoluteUrl("/kontakt"),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      url: siteConfig.siteUrl,
+      name: siteConfig.name,
+      inLanguage: "de-DE",
+      publisher: { "@id": absoluteUrl("/#organization") },
     },
   ],
 };
@@ -357,6 +343,9 @@ export const serviceSchemas = {
   baustellenmanagement: {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": absoluteUrl("/baustellenmanagement#service"),
+    url: absoluteUrl("/baustellenmanagement"),
+    mainEntityOfPage: absoluteUrl("/baustellenmanagement"),
     name: "Baustellenmanagement",
     serviceType: "Baustellenmanagement",
     description:
@@ -369,6 +358,9 @@ export const serviceSchemas = {
   erdarbeitenAussenanlagen: {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": absoluteUrl("/erdarbeiten-aussenanlagen#service"),
+    url: absoluteUrl("/erdarbeiten-aussenanlagen"),
+    mainEntityOfPage: absoluteUrl("/erdarbeiten-aussenanlagen"),
     name: "Erdarbeiten und Außenanlagen",
     serviceType: "Erdarbeiten, Pflasterarbeiten und Außenanlagen",
     description:
@@ -381,6 +373,9 @@ export const serviceSchemas = {
   spezialloesungenAbbruch: {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": absoluteUrl("/spezialloesungen-abbruch#service"),
+    url: absoluteUrl("/spezialloesungen-abbruch"),
+    mainEntityOfPage: absoluteUrl("/spezialloesungen-abbruch"),
     name: "Abbruch und Speziallösungen",
     serviceType: "Abbruch, Rückbau und Speziallösungen",
     description:
@@ -393,6 +388,9 @@ export const serviceSchemas = {
   vermietung: {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": absoluteUrl("/vermietung#service"),
+    url: absoluteUrl("/vermietung"),
+    mainEntityOfPage: absoluteUrl("/vermietung"),
     name: "Baustellenservices und Vermietung",
     serviceType: "Baustellenservices und Vermietung",
     description:
@@ -411,7 +409,7 @@ export const contactPageSchema = {
   url: absoluteUrl(pageSeo.kontakt.path),
   description: pageSeo.kontakt.description,
   mainEntity: {
-    "@id": absoluteUrl("/#local-business"),
+    "@id": absoluteUrl("/#organization"),
   },
 };
 
@@ -427,7 +425,6 @@ export const sitemapPages = [
   pageSeo.erdarbeitenAussenanlagen,
   pageSeo.spezialloesungenAbbruch,
   pageSeo.vermietung,
-  pageSeo.projekte,
   pageSeo.team,
   pageSeo.kontakt,
   pageSeo.impressum,
