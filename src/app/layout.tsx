@@ -1,7 +1,7 @@
 import "@/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
-import { Source_Sans_3 } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { StructuredData } from "@/components/structured-data";
 import { ConsentBanner } from "@/components/privacy/consent-controls";
 import { LayoutShell } from "@/components/layout-shell";
@@ -63,16 +63,23 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = rootViewport;
 
-const sourceSans = Source_Sans_3({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-source-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
 });
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={`${sourceSans.variable}`}>
+    <html lang="de" className={`${archivo.variable} ${plexMono.variable}`}>
       <body className="min-h-screen bg-white">
         <StructuredData data={organizationSchema} />
         <LayoutShell>{children}</LayoutShell>
