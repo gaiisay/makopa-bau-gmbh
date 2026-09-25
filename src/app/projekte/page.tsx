@@ -1,100 +1,67 @@
-"use client";
-
-import { motion } from "motion/react";
-import { Hammer, Mail, Phone } from "lucide-react";
-
-/* ─── Colors ──────────────────────────────────────────────────── */
-const NAVY = "#1A3A63";
-const NAVY_LIGHT = "#224B7A";
-
-/* ─── Page ────────────────────────────────────────────────────── */
+import { Mail, Phone } from "lucide-react";
+import { ButtonLink } from "@/components/site/button-link";
+import { Container } from "@/components/site/container";
+import { Eyebrow } from "@/components/site/eyebrow";
+import { PageHero } from "@/components/site/page-hero";
+import { contact } from "@/lib/site-data";
 
 export default function ProjektePage() {
   return (
     <main>
-      {/* ── Hero ── */}
+      <PageHero
+        eyebrow="Referenzen"
+        title="Unsere Projekte"
+        subtitle="Einblicke in unsere Arbeit"
+        intro="Wir arbeiten gerade daran, Ihnen hier ausgewählte Referenzprojekte zu präsentieren."
+        image={{
+          src: "/images/pflaster-panorama.jpg",
+          alt: "Großzügige Pflasterfläche mit Rundungen und bepflanzter Böschung",
+        }}
+      />
+
       <section
-        className="relative overflow-hidden"
-        style={{ backgroundColor: NAVY }}
+        aria-labelledby="bald-heading"
+        className="bg-paper py-20 md:py-28"
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_LIGHT} 50%, ${NAVY} 100%)`,
-            opacity: 0.85,
-          }}
-        />
-
-        <div className="relative mx-auto max-w-5xl px-6 py-20 md:py-24">
-          <div className="flex flex-col items-center text-center">
-            <motion.h1
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-6 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+        <Container>
+          <div className="border-b-[3px] border-teal bg-white px-6 py-12 sm:px-12 md:py-16 lg:px-14">
+            <Eyebrow className="mb-6">Bald verfügbar</Eyebrow>
+            <h2
+              id="bald-heading"
+              className="m-0 mb-5 text-[clamp(32px,3.6vw,48px)] leading-[1.04] font-extrabold tracking-[-0.015em] text-balance [font-stretch:90%]"
             >
-              Unsere Projekte
-            </motion.h1>
-
-            <motion.p
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="mb-4 text-lg font-semibold text-primary sm:text-xl"
-            >
-              Einblicke in unsere Arbeit
-            </motion.p>
-
-            <motion.p
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-10 max-w-2xl text-lg leading-relaxed text-slate-300"
-            >
-              Wir arbeiten gerade daran, Ihnen hier ausgewählte Referenzprojekte
-              zu präsentieren.
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Coming Soon ── */}
-      <section className="bg-white py-24 md:py-32">
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/10">
-              <Hammer className="h-9 w-9 text-primary" />
-            </div>
-            <h2 className="mb-4 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
               Hier wird noch gebaut
             </h2>
-            <p className="mb-10 text-lg leading-relaxed text-muted-foreground">
+            <p className="m-0 mb-9 max-w-[620px] text-[17px] leading-relaxed text-pretty text-ink-muted">
               Unsere Projektgalerie befindet sich im Aufbau. Schon bald finden
               Sie hier Bilder und Details zu unseren abgeschlossenen und
               laufenden Projekten. Bis dahin beraten wir Sie gerne persönlich.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a
-                href="mailto:kontakt@makopa.de"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:brightness-110"
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink
+                href={`mailto:${contact.email}`}
+                icon={<Mail className="size-4" aria-hidden="true" />}
+                event={{
+                  name: "email_contact_initiated",
+                  properties: { placement: "projects_coming_soon" },
+                }}
               >
-                <Mail className="h-4 w-4" />
                 E-Mail senden
-              </a>
-              <a
-                href="tel:+4922389356034"
-                className="inline-flex items-center gap-2 rounded-lg border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-primary/5"
+              </ButtonLink>
+              <ButtonLink
+                href={contact.phoneHref}
+                variant="outline"
+                icon={<Phone className="size-4" aria-hidden="true" />}
+                event={{
+                  name: "phone_contact_initiated",
+                  properties: { placement: "projects_coming_soon" },
+                }}
               >
-                <Phone className="h-4 w-4 text-primary" />
-                +49 (0) 2238 9356034
-              </a>
+                {contact.phone}
+              </ButtonLink>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </Container>
       </section>
     </main>
   );
