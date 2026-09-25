@@ -111,3 +111,9 @@ export const brochure = {
   label: "Unternehmensbroschüre",
   ariaLabel: "Makopa-Unternehmensbroschüre als PDF herunterladen",
 };
+
+export function getBusinessArea(slug: string): BusinessArea {
+  const area = businessAreas.find((candidate) => candidate.slug === slug);
+  if (!area) throw new Error(`Unbekannter Geschäftsbereich: ${slug}`);
+  return area;
+}
