@@ -1,158 +1,84 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
-
-/* ─── Colors ──────────────────────────────────────────────────── */
-const NAVY = "#1A3A63";
-const NAVY_LIGHT = "#224B7A";
-
-/* ─── Page ────────────────────────────────────────────────────── */
+import { Container } from "@/components/site/container";
+import { PageHero } from "@/components/site/page-hero";
 
 export default function ImpressumPage() {
   return (
     <main>
-      {/* ── Hero ── */}
-      <section
-        className="relative overflow-hidden"
-        style={{ backgroundColor: NAVY }}
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_LIGHT} 50%, ${NAVY} 100%)`,
-            opacity: 0.85,
-          }}
-        />
-
-        <div className="relative mx-auto max-w-5xl px-6 py-20 md:py-24">
-          <div className="flex flex-col items-center text-center">
-            <motion.h1
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-6 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
-            >
-              Impressum
-            </motion.h1>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Content ── */}
-      <section className="bg-white py-20 md:py-24">
-        <div className="mx-auto max-w-3xl px-6">
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="space-y-10"
-          >
+      <PageHero size="compact" eyebrow="Rechtliches" title="Impressum" />
+      <Container className="py-16 md:py-24">
+        <article className="legal-prose">
+          <div className="space-y-10">
             {/* Angaben gemäß § 5 TMG */}
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Angaben gemäß § 5 TMG
-              </h2>
-              <div className="text-muted-foreground space-y-1">
-                <p className="text-foreground font-semibold">Makopa Bau GmbH</p>
+            <section>
+              <h2>Angaben gemäß § 5 TMG</h2>
+              <div className="space-y-1">
+                <p>
+                  <strong>Makopa Bau GmbH</strong>
+                </p>
                 <p>Ringstraße 66</p>
                 <p>51371 Leverkusen</p>
               </div>
-            </div>
+            </section>
 
             {/* Vertreten durch */}
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Vertreten durch
-              </h2>
-              <div className="text-muted-foreground space-y-1">
+            <section>
+              <h2>Vertreten durch</h2>
+              <div className="space-y-1">
                 <p>
-                  <span className="text-foreground font-medium">
-                    Geschäftsführer:
-                  </span>{" "}
-                  Marc Berger, Johannes Bruns
+                  <strong>Geschäftsführer:</strong> Marc Berger, Johannes Bruns
                 </p>
               </div>
-            </div>
+            </section>
 
             {/* Kontakt */}
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Kontakt
-              </h2>
-              <div className="text-muted-foreground space-y-1">
+            <section>
+              <h2>Kontakt</h2>
+              <div className="space-y-1">
                 <p>
-                  Telefon:{" "}
-                  <a
-                    href="tel:+4922389356034"
-                    className="text-primary hover:underline"
-                  >
-                    +49 (0) 2238 9356034
-                  </a>
+                  Telefon: <a href="tel:+4922389356034">+49 (0) 2238 9356034</a>
                 </p>
                 <p>
                   E-Mail:{" "}
-                  <a
-                    href="mailto:kontakt@makopa.de"
-                    className="text-primary hover:underline"
-                  >
-                    kontakt@makopa.de
-                  </a>
+                  <a href="mailto:kontakt@makopa.de">kontakt@makopa.de</a>
                 </p>
               </div>
-            </div>
+            </section>
 
             {/* Registereintrag */}
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Registereintrag
-              </h2>
-              <div className="text-muted-foreground space-y-1">
+            <section>
+              <h2>Registereintrag</h2>
+              <div className="space-y-1">
                 <p>Eintragung im Handelsregister</p>
                 <p>
-                  <span className="text-foreground font-medium">
-                    Registergericht:
-                  </span>{" "}
-                  Amtsgericht Köln
+                  <strong>Registergericht:</strong> Amtsgericht Köln
                 </p>
                 <p>
-                  <span className="text-foreground font-medium">
-                    Handelsregisternummer:
-                  </span>{" "}
-                  HRB 103782
+                  <strong>Handelsregisternummer:</strong> HRB 103782
                 </p>
               </div>
-            </div>
+            </section>
 
             {/* Umsatzsteuer */}
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Umsatzsteuer
-              </h2>
-              <div className="text-muted-foreground space-y-1">
+            <section>
+              <h2>Umsatzsteuer</h2>
+              <div className="space-y-1">
                 <p>
-                  <span className="text-foreground font-medium">
-                    Steuer-Nr.:
-                  </span>{" "}
-                  203/5765/1787
+                  <strong>Steuer-Nr.:</strong> 203/5765/1787
                 </p>
                 <p>
-                  <span className="text-foreground font-medium">
+                  <strong>
                     Umsatzsteuer-Identifikationsnummer gemäß § 27 a
                     Umsatzsteuergesetz:
-                  </span>{" "}
+                  </strong>{" "}
                   DE336459536
                 </p>
               </div>
-            </div>
+            </section>
 
             {/* Haftungsausschluss */}
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Haftung für Inhalte
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
+            <section>
+              <h2>Haftung für Inhalte</h2>
+              <p>
                 Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene
                 Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
                 verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
@@ -166,13 +92,11 @@ export default function ImpressumPage() {
                 möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen
                 werden wir diese Inhalte umgehend entfernen.
               </p>
-            </div>
+            </section>
 
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Haftung für Links
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
+            <section>
+              <h2>Haftung für Links</h2>
+              <p>
                 Unser Angebot enthält Links zu externen Websites Dritter, auf
                 deren Inhalte wir keinen Einfluss haben. Deshalb können wir für
                 diese fremden Inhalte auch keine Gewähr übernehmen. Für die
@@ -186,13 +110,11 @@ export default function ImpressumPage() {
                 Bekanntwerden von Rechtsverletzungen werden wir derartige Links
                 umgehend entfernen.
               </p>
-            </div>
+            </section>
 
-            <div>
-              <h2 className="text-foreground mb-4 text-xl font-bold">
-                Urheberrecht
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
+            <section>
+              <h2>Urheberrecht</h2>
+              <p>
                 Die durch die Seitenbetreiber erstellten Inhalte und Werke auf
                 diesen Seiten unterliegen dem deutschen Urheberrecht. Die
                 Vervielfältigung, Bearbeitung, Verbreitung und jede Art der
@@ -207,21 +129,10 @@ export default function ImpressumPage() {
                 entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen
                 werden wir derartige Inhalte umgehend entfernen.
               </p>
-            </div>
-
-            {/* Back link */}
-            <div className="border-border border-t pt-8">
-              <Link
-                href="/"
-                className="text-primary inline-flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3"
-              >
-                Zurück zur Startseite
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+            </section>
+          </div>
+        </article>
+      </Container>
     </main>
   );
 }
