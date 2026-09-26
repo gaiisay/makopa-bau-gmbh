@@ -288,8 +288,9 @@ export default function DatenschutzPage() {
             <section aria-labelledby="schriften" className="space-y-3">
               <h2 id="schriften">7. Schriftarten und sichere Übertragung</h2>
               <p>
-                Die verwendete Schriftart „Source Sans 3“ wird zusammen mit der
-                Website über unser Hosting ausgeliefert. Ihr Browser ruft dafür
+                Die verwendeten Schriftarten „Archivo“ und „IBM Plex Mono“
+                werden zusammen mit der Website über unser Hosting
+                ausgeliefert. Ihr Browser ruft dafür
                 keine Google-Fonts-Server auf. Die öffentliche Website nutzt
                 HTTPS, um die Übertragung zwischen Ihrem Browser und dem Server
                 zu verschlüsseln.

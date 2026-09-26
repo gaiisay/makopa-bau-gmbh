@@ -170,3 +170,19 @@ Ein Commit pro Phase (0 → 7) auf `redesign`. Nach Phase 2 lohnt sich ein Verce
 | 5 Rechtstexte | 3 × `page.tsx` | gering |
 | 6 Metadaten | `opengraph-image.tsx`, `manifest.ts`, `seo.ts`, `global-error.tsx` | gering |
 | 7 QA | — | mittel |
+
+---
+
+## 5. Umsetzungsstand
+
+Alle Phasen 0–7 sind auf dem Branch `redesign` umgesetzt (ein Commit pro Phase).
+
+Abweichungen vom Plan:
+- **Button-Teal**: `#2B756E` statt `#2E7D76`. `#2E7D76` erreicht auf Off-White `#F4F4F2` nur 4,4 : 1, `#2B756E` schafft 4,9 : 1 (Weiß 5,4 : 1). Hover wird dunkler (`#22605A`) statt heller, damit auch der Hover-Zustand AA erfüllt.
+- **Teal-Kachel „Bauen mit Zukunft.“** auf der Startseite ebenfalls in `#2B756E` statt `#409C94` (Mono-Label sonst unter 4,5 : 1).
+- **Leistungsseiten**: zusätzliche Sektionen „Aus der Praxis“ (Fotogalerie) und „Weitere Leistungsbereiche“ (Querverweise).
+- **Datenschutzerklärung**: Abschnitt 7 nennt jetzt die Schriften „Archivo“ und „IBM Plex Mono“ statt „Source Sans 3“.
+- `motion` wird nicht mehr verwendet und ist aus den Abhängigkeiten entfernt.
+- Neue 404-Seite im selben Stil.
+
+QA-Ergebnis: `pnpm check`, `pnpm test` (10/10) und `pnpm build` erfolgreich. Alle 11 Seiten + 404 bei 375 / 768 / 1440 px ohne horizontales Überlaufen und ohne Konsolenfehler. Automatischer Kontrastcheck ohne Befund (Text über Fotos ausgenommen, dort sorgt der Verlauf für Lesbarkeit). Mobiles Menü, Tastaturreihenfolge und Leistungen-Dropdown per Tastatur geprüft.
