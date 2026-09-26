@@ -416,7 +416,7 @@ export const contactPageSchema = {
 export const rootViewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1A3A63",
+  themeColor: "#23272A",
 };
 
 export const sitemapPages = [
