@@ -6,7 +6,6 @@ export default function SpezialloesungenAbbruchPage() {
     <ServicePage
       area={getBusinessArea("spezialloesungen-abbruch")}
       hero={{
-        subtitle: "Sichere und strukturierte Rückbaulösungen",
         intro:
           "Abbruch erfordert präzise Planung, saubere Ausführung und ein hohes Maß an Verantwortung. Wir sorgen für einen sicheren, wirtschaftlichen und reibungslosen Ablauf — von der Entkernung bis zur fachgerechten Entsorgung.",
         image: {
@@ -19,7 +18,6 @@ export default function SpezialloesungenAbbruchPage() {
       groups={[
         {
           id: "leistungen",
-          eyebrow: "Abbruch",
           title: "Abbruch & Rückbau",
           intro:
             "Strukturierter Rückbau, sichere Entkernung und fachgerechte Entsorgung — für Projekte jeder Größenordnung.",
@@ -87,7 +85,6 @@ export default function SpezialloesungenAbbruchPage() {
         },
         {
           id: "spezialloesungen",
-          eyebrow: "Speziallösungen",
           title: "Speziallösungen",
           intro:
             "Individuelle Lösungen für anspruchsvolle Bauprojekte — maßgeschneidert, praxisorientiert und nahtlos integriert.",

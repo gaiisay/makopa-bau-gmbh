@@ -100,8 +100,8 @@ export function HomePageContent() {
         <Container className="grid items-start gap-14 lg:grid-cols-2 lg:gap-16">
           <div className="grid grid-cols-2 gap-4">
             <SiteImage
-              alt=""
-              placeholder="Teamfoto folgt"
+              src="/images/baugrube-bagger.jpg"
+              alt="Minibagger hebt eine Baugrube neben einem Wohnhaus aus"
               sizes="(min-width: 1024px) 640px, 100vw"
               className="col-span-2 aspect-[16/10]"
             />
@@ -134,7 +134,7 @@ export function HomePageContent() {
               <NumberedLinkList
                 items={businessAreas.map((area) => ({
                   num: area.num,
-                  label: area.aboutTitle,
+                  label: area.title,
                   href: area.href,
                 }))}
               />

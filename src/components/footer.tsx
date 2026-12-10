@@ -58,7 +58,7 @@ export function Footer() {
             {businessAreas.map((area) => (
               <li key={area.href}>
                 <Link href={area.href} className={linkClass}>
-                  {area.navTitle}
+                  {area.title}
                 </Link>
               </li>
             ))}

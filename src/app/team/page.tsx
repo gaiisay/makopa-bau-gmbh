@@ -3,7 +3,6 @@ import { ContactBand } from "@/components/site/contact-band";
 import { Container } from "@/components/site/container";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionHeader } from "@/components/site/section-header";
-import { SiteImage } from "@/components/site/site-image";
 
 /* ─── Data ────────────────────────────────────────────────────── */
 
@@ -53,7 +52,7 @@ const values = [
   {
     title: "Qualität",
     description:
-      "Wir streben nach höchster Qualität in allem was wir tun — das ist unser Anspruch.",
+      "Wir streben nach höchster Qualität in allem, was wir tun — das ist unser Anspruch.",
   },
   {
     title: "Innovation",
@@ -70,7 +69,6 @@ export default function TeamPage() {
       <PageHero
         eyebrow="Über uns"
         title="Unser Team"
-        subtitle="Die Menschen hinter Makopa Bau"
         intro="Lernen Sie die Menschen kennen, die Makopa Bau GmbH zu dem machen, was wir sind — ein zuverlässiger Partner mit Leidenschaft für das Handwerk."
         image={{
           src: "/images/maschinenpark.jpg",
@@ -93,18 +91,12 @@ export default function TeamPage() {
           <SectionHeader
             id="geschaeftsfuehrung-heading"
             eyebrow="Geschäftsführung"
-            title="Unsere Geschäftsführung"
+            title="Wer Makopa Bau führt"
             intro="Mit Erfahrung, Leidenschaft und Vision führen wir das Unternehmen in die Zukunft."
           />
           <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:max-w-[860px]">
             {leadership.map((leader) => (
               <li key={leader.name} className="bg-paper">
-                <SiteImage
-                  alt=""
-                  placeholder="Portrait folgt"
-                  sizes="(min-width: 640px) 420px, 100vw"
-                  className="aspect-[4/3]"
-                />
                 <div className="border-b-[3px] border-teal px-6 py-6">
                   <h3 className="heading-card m-0 mb-1.5 text-[22px]">
                     {leader.name}
@@ -127,14 +119,8 @@ export default function TeamPage() {
           <SectionHeader
             id="team-heading"
             eyebrow="Team"
-            title="Unser Team"
+            title="Verwaltung und Baustelle"
             intro="Engagierte Fachkräfte, die gemeinsam jedes Projekt zum Erfolg führen."
-          />
-          <SiteImage
-            alt=""
-            placeholder="Teamfoto folgt"
-            sizes="(min-width: 1320px) 1256px, 100vw"
-            className="mb-14 aspect-[2/1] md:aspect-[3/1]"
           />
           <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
             {teamGroups.map((group, groupIndex) => (
@@ -189,7 +175,7 @@ export default function TeamPage() {
             id="werte-heading"
             tone="dark"
             eyebrow="Werte"
-            title="Unsere Werte"
+            title="Wofür wir stehen"
             intro="Diese Prinzipien leiten uns in unserer täglichen Arbeit und im Umgang miteinander."
           />
           <ol className="m-0 grid list-none gap-x-8 p-0 md:grid-cols-3">
@@ -211,7 +197,13 @@ export default function TeamPage() {
         </Container>
       </section>
 
-      <ContactBand placement="team_consultation" />
+      <ContactBand
+        placement="team_consultation"
+        image={{
+          src: "/images/rueckbau-maschinen.jpg",
+          alt: "Minibagger und Radlader beim Rückbau eines Gebäudes",
+        }}
+      />
     </main>
   );
 }

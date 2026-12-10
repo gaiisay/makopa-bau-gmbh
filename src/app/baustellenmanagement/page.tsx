@@ -6,7 +6,6 @@ export default function BaustellenmanagementPage() {
     <ServicePage
       area={getBusinessArea("baustellenmanagement")}
       hero={{
-        subtitle: "Unterstützende Leistungen",
         intro:
           "Von der Organisation über die Logistik bis zur Schnittstellenkoordination — für einen reibungslosen Bauablauf.",
         image: {

@@ -136,7 +136,7 @@ export function Navigation() {
                               <span className="font-mono text-xs text-ink-muted">
                                 {area.num}
                               </span>
-                              {area.navTitle}
+                              {area.title}
                             </Link>
                           </NavigationMenuLink>
                         </li>
@@ -251,7 +251,7 @@ export function Navigation() {
                             <span className="font-mono text-xs text-ink-muted">
                               {area.num}
                             </span>
-                            {area.navTitle}
+                            {area.title}
                           </Link>
                         </li>
                       ))}

@@ -32,9 +32,8 @@ export default function KontaktPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Kontakt"
+        eyebrow="Kostenlose Beratung"
         title="Kontakt aufnehmen"
-        subtitle="Wir freuen uns auf Ihre Anfrage"
         intro="Haben Sie Fragen oder möchten Sie ein Angebot anfordern? Wir beraten Sie gerne persönlich und unverbindlich."
         image={{
           src: "/images/garten-fertigstellung.jpg",

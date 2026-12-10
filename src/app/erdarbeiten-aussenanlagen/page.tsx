@@ -6,7 +6,6 @@ export default function ErdarbeitenAussenanlagenPage() {
     <ServicePage
       area={getBusinessArea("erdarbeiten-aussenanlagen")}
       hero={{
-        subtitle: "Ganzheitliche Lösungen für Ihr Bauprojekt",
         intro:
           "Ob eigenständige Erdarbeiten, Pflasterarbeiten oder komplette Außenanlagen: Wir realisieren Ihr Projekt strukturiert, zuverlässig und technisch durchdacht. Von der Baugrube bis zur fertigen Oberfläche und Begrünung.",
         image: {

@@ -7,7 +7,6 @@ import { Eyebrow } from "./eyebrow";
 type PageHeroProps = {
   eyebrow: string;
   title: ReactNode;
-  subtitle?: ReactNode;
   intro?: ReactNode;
   image?: { src: string; alt: string; position?: string };
   actions?: ReactNode;
@@ -25,7 +24,6 @@ const sizeClasses = {
 export function PageHero({
   eyebrow,
   title,
-  subtitle,
   intro,
   image,
   actions,
@@ -65,17 +63,12 @@ export function PageHero({
           <h1
             className={cn(
               "heading-hero m-0",
-              size === "compact" && "text-[clamp(40px,5vw,64px)]",
+              size === "compact" && "text-[clamp(32px,5vw,64px)]",
               titleClassName,
             )}
           >
             {title}
           </h1>
-          {subtitle ? (
-            <p className="mt-7 mb-0 text-[clamp(18px,1.8vw,22px)] font-semibold tracking-[0.04em] text-teal-light uppercase [font-stretch:110%]">
-              {subtitle}
-            </p>
-          ) : null}
           {children}
           {intro ? (
             <p className="mt-7 mb-0 max-w-[540px] text-lg leading-relaxed text-pretty text-on-dark">
@@ -83,7 +76,7 @@ export function PageHero({
             </p>
           ) : null}
           {actions ? (
-            <div className="mt-10 flex flex-wrap gap-3">{actions}</div>
+            <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap">{actions}</div>
           ) : null}
         </div>
       </Container>

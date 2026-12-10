@@ -11,7 +11,6 @@ export default function ProjektePage() {
       <PageHero
         eyebrow="Referenzen"
         title="Unsere Projekte"
-        subtitle="Einblicke in unsere Arbeit"
         intro="Wir arbeiten gerade daran, Ihnen hier ausgewählte Referenzprojekte zu präsentieren."
         image={{
           src: "/images/pflaster-panorama.jpg",
@@ -37,7 +36,7 @@ export default function ProjektePage() {
               Sie hier Bilder und Details zu unseren abgeschlossenen und
               laufenden Projekten. Bis dahin beraten wir Sie gerne persönlich.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid gap-3 sm:flex sm:flex-wrap">
               <ButtonLink
                 href={`mailto:${contact.email}`}
                 icon={<Mail className="size-4" aria-hidden="true" />}

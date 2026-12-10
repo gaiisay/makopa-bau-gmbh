@@ -19,8 +19,6 @@ export type BusinessArea = {
   slug: string;
   href: string;
   title: string;
-  navTitle: string;
-  aboutTitle: string;
   description: string;
   highlights: string[];
   image: { src: string; alt: string };
@@ -32,8 +30,6 @@ export const businessAreas: BusinessArea[] = [
     slug: "baustellenmanagement",
     href: "/baustellenmanagement",
     title: "Baustellenmanagement",
-    navTitle: "Baustellenmanagement",
-    aboutTitle: "Baustellenmanagement",
     description:
       "Von der Organisation über die Logistik bis zur Schnittstellenkoordination für einen reibungslosen Bauablauf.",
     highlights: [
@@ -51,8 +47,6 @@ export const businessAreas: BusinessArea[] = [
     slug: "erdarbeiten-aussenanlagen",
     href: "/erdarbeiten-aussenanlagen",
     title: "Erdarbeiten & Außenanlagen",
-    navTitle: "Erdarbeiten & Außenanlagen",
-    aboutTitle: "Erdarbeiten, Pflasterarbeiten & Außenanlagen",
     description:
       "Ob reine Erdarbeiten, Entwässerung, Pflasterarbeiten, Pflanzarbeiten oder komplette Außenanlagen: Wir setzen Ihr Projekt aus einer Hand um.",
     highlights: [
@@ -70,8 +64,6 @@ export const businessAreas: BusinessArea[] = [
     slug: "spezialloesungen-abbruch",
     href: "/spezialloesungen-abbruch",
     title: "Abbruch & Speziallösungen",
-    navTitle: "Speziallösungen / Abbruch",
-    aboutTitle: "Speziallösungen & Abbruch",
     description:
       "Strukturierter Rückbau, sichere Entkernung und individuelle Sonderlösungen für anspruchsvolle Bauprojekte.",
     highlights: [
@@ -89,8 +81,6 @@ export const businessAreas: BusinessArea[] = [
     slug: "vermietung",
     href: "/vermietung",
     title: "Baustellenservices & Vermietung",
-    navTitle: "Vermietung",
-    aboutTitle: "Baustellenservices & Vermietung",
     description:
       "Baustelleneinrichtung, Genehmigungen, Hilfskonstruktionen und ausgewählte Geräte für strukturierte Projektabläufe.",
     highlights: [

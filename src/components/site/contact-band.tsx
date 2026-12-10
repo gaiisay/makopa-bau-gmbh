@@ -9,15 +9,18 @@ type ContactBandProps = {
   title?: string;
   text?: string;
   image?: { src: string; alt: string };
-  imagePlaceholder?: string;
+};
+
+const defaultImage = {
+  src: "/images/maschinenpark.jpg",
+  alt: "Radlader und Minibagger von Makopa Bau auf einer Baustelle",
 };
 
 export function ContactBand({
   placement,
   title = "Lassen Sie uns über Ihr Projekt sprechen",
   text = "Kontaktieren Sie uns für eine kostenlose und unverbindliche Beratung. Wir freuen uns auf Ihre Anfrage.",
-  image,
-  imagePlaceholder = "Foto Ansprechpartner folgt",
+  image = defaultImage,
 }: ContactBandProps) {
   return (
     <section id="kontakt" className="bg-paper py-20 md:py-28">
@@ -31,7 +34,7 @@ export function ContactBand({
             <p className="m-0 mb-9 max-w-[480px] text-[17px] leading-relaxed text-pretty text-ink-muted">
               {text}
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid gap-3 sm:flex sm:flex-wrap">
               <ButtonLink
                 href="/kontakt"
                 arrow
@@ -55,9 +58,8 @@ export function ContactBand({
             </div>
           </div>
           <SiteImage
-            src={image?.src}
-            alt={image?.alt ?? ""}
-            placeholder={imagePlaceholder}
+            src={image.src}
+            alt={image.alt}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="min-h-[300px] lg:min-h-[360px]"
           />

@@ -17,7 +17,6 @@ export type ServiceItem = {
 
 export type ServiceGroup = {
   id: string;
-  eyebrow?: string;
   title: string;
   intro: string;
   items: ServiceItem[];
@@ -28,7 +27,6 @@ export type GalleryImage = { src: string; alt: string; caption: string };
 type ServicePageProps = {
   area: BusinessArea;
   hero: {
-    subtitle: string;
     intro: string;
     image: { src: string; alt: string; position?: string };
     ctaLabel: string;
@@ -42,6 +40,8 @@ type ServicePageProps = {
     items: { title: string; description: string }[];
   };
   contactText: string;
+  /** Foto im Kontakt-Band, falls das Standardfoto schon in der Galerie steht. */
+  contactImage?: { src: string; alt: string };
 };
 
 const sectionBackgrounds = ["bg-white", "bg-paper"];
@@ -119,6 +119,7 @@ export function ServicePage({
   gallery,
   approach,
   contactText,
+  contactImage,
 }: ServicePageProps) {
   const otherAreas = businessAreas.filter((other) => other.href !== area.href);
   const galleryBackground = sectionBackgrounds[groups.length % 2];
@@ -128,7 +129,6 @@ export function ServicePage({
       <PageHero
         eyebrow={`Leistungsbereich ${area.num}`}
         title={area.title}
-        subtitle={hero.subtitle}
         intro={hero.intro}
         image={hero.image}
         actions={
@@ -160,7 +160,6 @@ export function ServicePage({
           <Container>
             <SectionHeader
               id={`${group.id}-heading`}
-              eyebrow={group.eyebrow}
               title={group.title}
               intro={group.intro}
             />
@@ -265,7 +264,11 @@ export function ServicePage({
         </Container>
       </section>
 
-      <ContactBand placement={`${area.slug}_consultation`} text={contactText} />
+      <ContactBand
+        placement={`${area.slug}_consultation`}
+        text={contactText}
+        image={contactImage}
+      />
     </main>
   );
 }

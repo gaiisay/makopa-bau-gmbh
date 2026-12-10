@@ -6,7 +6,6 @@ export default function VermietungPage() {
     <ServicePage
       area={getBusinessArea("vermietung")}
       hero={{
-        subtitle: "Struktur, Effizienz und Entlastung für Ihr Bauprojekt",
         intro:
           "Ein funktionierender Baustellenbetrieb beginnt lange vor der eigentlichen Bauausführung. Von der Planung über die Einrichtung bis zur Vermietung — praxisgerechte Lösungen aus einer Hand.",
         image: {
@@ -110,6 +109,10 @@ export default function VermietungPage() {
         ],
       }}
       contactText="Sie möchten Ihre Baustelle effizient und strukturiert aufsetzen? Sprechen Sie uns an — wir unterstützen Sie von der Planung bis zur Umsetzung."
+      contactImage={{
+        src: "/images/baugrube-bagger.jpg",
+        alt: "Minibagger hebt eine Baugrube neben einem Wohnhaus aus",
+      }}
     />
   );
 }

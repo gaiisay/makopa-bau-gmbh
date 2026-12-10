@@ -8,9 +8,9 @@ export default function ImpressumPage() {
       <Container className="py-16 md:py-24">
         <article className="legal-prose">
           <div className="space-y-10">
-            {/* Angaben gemäß § 5 TMG */}
+            {/* Angaben gemäß § 5 DDG */}
             <section>
-              <h2>Angaben gemäß § 5 TMG</h2>
+              <h2>Angaben gemäß § 5 DDG</h2>
               <div className="space-y-1">
                 <p>
                   <strong>Makopa Bau GmbH</strong>
@@ -79,9 +79,9 @@ export default function ImpressumPage() {
             <section>
               <h2>Haftung für Inhalte</h2>
               <p>
-                Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene
+                Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene
                 Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
-                verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
+                verantwortlich. Nach §§ 8 bis 10 DDG sind wir als
                 Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
                 gespeicherte fremde Informationen zu überwachen oder nach
                 Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
