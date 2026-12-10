@@ -154,7 +154,6 @@ export default function SpezialloesungenAbbruchPage() {
         ],
       }}
       approach={{
-        eyebrow: "Warum Makopa Bau",
         headline: "Kontrolle und Sicherheit im Rückbau.",
         text: "Wir arbeiten strukturiert, verantwortungsbewusst und mit Blick auf das Gesamtprojekt. Dabei unterstützen wir aktiv die Koordination auf der Baustelle.",
         items: [

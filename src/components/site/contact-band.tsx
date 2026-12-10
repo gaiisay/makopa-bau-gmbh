@@ -1,7 +1,6 @@
 import { contact } from "@/lib/site-data";
 import { ButtonLink } from "./button-link";
 import { Container } from "./container";
-import { Eyebrow } from "./eyebrow";
 import { SiteImage } from "./site-image";
 
 type ContactBandProps = {
@@ -27,7 +26,6 @@ export function ContactBand({
       <Container>
         <div className="grid bg-white lg:grid-cols-2">
           <div className="px-6 py-12 sm:px-12 md:py-16 lg:px-14">
-            <Eyebrow className="mb-6">Kontakt</Eyebrow>
             <h2 className="m-0 mb-5 text-[clamp(32px,3.6vw,48px)] leading-[1.04] font-extrabold tracking-[-0.015em] text-balance [font-stretch:90%]">
               {title}
             </h2>

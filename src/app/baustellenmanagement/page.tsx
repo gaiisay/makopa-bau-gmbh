@@ -94,7 +94,6 @@ export default function BaustellenmanagementPage() {
         ],
       }}
       approach={{
-        eyebrow: "Warum Makopa Bau",
         headline: "Ganzheitliche Projektabwicklung aus einer Hand.",
         items: [
           {

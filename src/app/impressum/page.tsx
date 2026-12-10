@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/page-hero";
 export default function ImpressumPage() {
   return (
     <main>
-      <PageHero size="compact" eyebrow="Rechtliches" title="Impressum" />
+      <PageHero size="compact" title="Impressum" />
       <Container className="py-16 md:py-24">
         <article className="legal-prose">
           <div className="space-y-10">

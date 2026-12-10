@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
     <main>
       <PageHero
         size="compact"
-        eyebrow="Rechtliches · Stand: 10. Dezember 2026"
+        eyebrow="Stand: 10. Dezember 2026"
         title="Datenschutzerklärung"
       />
       <Container className="py-16 md:py-24">

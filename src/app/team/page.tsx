@@ -23,17 +23,13 @@ const teamGroups: TeamGroup[] = [
     description: "Organisation und Unterstützung aus unserem Büro.",
     members: [
       { name: "Gerhild Tofaute", role: "Bürokraft" },
-      { name: "Patrick Jahn", role: "Assistenz der Geschäftsleitung" },
       { name: "Daniela Ronken" },
-      { name: "Finn Schüller" },
     ],
   },
   {
     title: "Baustellenbetrieb",
     description: "Unser eingespieltes Team für die Arbeit auf der Baustelle.",
     members: [
-      { name: "Sviatoslav Kovaliuk" },
-      { name: "Anatolii Petrashchuk" },
       { name: "Angelo Profeta" },
       { name: "Artem Mishchenko" },
       { name: "Claus Wilczek" },
@@ -67,8 +63,7 @@ export default function TeamPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Über uns"
-        title="Unser Team"
+        title="Die Menschen hinter Makopa Bau"
         intro="Lernen Sie die Menschen kennen, die Makopa Bau GmbH zu dem machen, was wir sind — ein zuverlässiger Partner mit Leidenschaft für das Handwerk."
         image={{
           src: "/images/maschinenpark.jpg",
@@ -90,9 +85,7 @@ export default function TeamPage() {
         <Container>
           <SectionHeader
             id="geschaeftsfuehrung-heading"
-            eyebrow="Geschäftsführung"
-            title="Wer Makopa Bau führt"
-            intro="Mit Erfahrung, Leidenschaft und Vision führen wir das Unternehmen in die Zukunft."
+            title="Geschäftsführung"
           />
           <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:max-w-[860px]">
             {leadership.map((leader) => (
@@ -118,8 +111,7 @@ export default function TeamPage() {
         <Container>
           <SectionHeader
             id="team-heading"
-            eyebrow="Team"
-            title="Verwaltung und Baustelle"
+            title="Unser Team"
             intro="Engagierte Fachkräfte, die gemeinsam jedes Projekt zum Erfolg führen."
           />
           <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
@@ -174,8 +166,7 @@ export default function TeamPage() {
           <SectionHeader
             id="werte-heading"
             tone="dark"
-            eyebrow="Werte"
-            title="Wofür wir stehen"
+            title="Unsere Werte"
             intro="Diese Prinzipien leiten uns in unserer täglichen Arbeit und im Umgang miteinander."
           />
           <ol className="m-0 grid list-none gap-x-8 p-0 md:grid-cols-3">

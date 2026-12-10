@@ -34,7 +34,6 @@ type ServicePageProps = {
   groups: ServiceGroup[];
   gallery: { title?: string; intro?: string; wide?: GalleryImage; images: GalleryImage[] };
   approach: {
-    eyebrow: string;
     headline: string;
     text?: string;
     items: { title: string; description: string }[];
@@ -127,7 +126,6 @@ export function ServicePage({
   return (
     <main>
       <PageHero
-        eyebrow={`Leistungsbereich ${area.num}`}
         title={area.title}
         intro={hero.intro}
         image={hero.image}
@@ -175,7 +173,6 @@ export function ServicePage({
         <Container>
           <SectionHeader
             id="praxis-heading"
-            eyebrow="Aus der Praxis"
             title={gallery.title ?? "Einblicke in unsere Baustellen"}
             intro={gallery.intro}
           />
@@ -210,7 +207,6 @@ export function ServicePage({
           <SectionHeader
             id="ansatz-heading"
             tone="dark"
-            eyebrow={approach.eyebrow}
             title={approach.headline}
             intro={approach.text}
           />

@@ -11,7 +11,6 @@ export default function AgbPage() {
     <main>
       <PageHero
         size="compact"
-        eyebrow="Rechtliches"
         title="Allgemeine Geschäftsbedingungen"
       />
       <Container className="py-16 md:py-24">

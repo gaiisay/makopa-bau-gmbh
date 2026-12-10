@@ -187,7 +187,6 @@ export default function KontaktPage() {
         <Container>
           <SectionHeader
             id="betriebshof-heading"
-            eyebrow="Standort"
             title="Unser Betriebshof"
             intro="Besuchen Sie unseren Betriebshof mit Ausstellflächen oder vereinbaren Sie einen Termin vor Ort bei Ihrem Projekt."
           />

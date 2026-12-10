@@ -17,7 +17,7 @@ const claim = [
 ];
 
 const stats = [
-  { value: "9", label: "Mitarbeiter" },
+  { value: "7", label: "Mitarbeiter" },
   { value: "18", label: "Projekte abgeschlossen (seit Mai 2024)" },
   { value: "11+", label: "Premium Partner" },
 ];

@@ -151,7 +151,6 @@ export default function ErdarbeitenAussenanlagenPage() {
         ],
       }}
       approach={{
-        eyebrow: "Unser Anspruch",
         headline: "Bauen mit System.",
         text: "Wir arbeiten marktorientiert, kompetent und partnerschaftlich — mit einem klaren Fokus auf Qualität und nachhaltige Lösungen. Dabei behalten wir stets das Gesamtbild im Blick.",
         items: [

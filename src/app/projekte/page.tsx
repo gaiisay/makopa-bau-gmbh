@@ -9,7 +9,6 @@ export default function ProjektePage() {
   return (
     <main>
       <PageHero
-        eyebrow="Referenzen"
         title="Unsere Projekte"
         intro="Wir arbeiten gerade daran, Ihnen hier ausgewählte Referenzprojekte zu präsentieren."
         image={{

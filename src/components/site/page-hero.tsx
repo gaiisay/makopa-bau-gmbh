@@ -5,7 +5,7 @@ import { Container } from "./container";
 import { Eyebrow } from "./eyebrow";
 
 type PageHeroProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   image?: { src: string; alt: string; position?: string };
@@ -57,9 +57,11 @@ export function PageHero({
         className={cn("relative flex flex-col justify-center", sizeClasses[size])}
       >
         <div className="max-w-[680px]">
-          <Eyebrow tone="hero" className="mb-8 md:mb-9">
-            {eyebrow}
-          </Eyebrow>
+          {eyebrow ? (
+            <Eyebrow tone="hero" className="mb-8 md:mb-9">
+              {eyebrow}
+            </Eyebrow>
+          ) : null}
           <h1
             className={cn(
               "heading-hero m-0",

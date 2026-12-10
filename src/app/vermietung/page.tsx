@@ -85,7 +85,6 @@ export default function VermietungPage() {
         ],
       }}
       approach={{
-        eyebrow: "Unser Ansatz",
         headline: "Baustellen intelligent organisieren.",
         text: "Wir verstehen Baustellen nicht nur als Ort der Ausführung, sondern als System, das funktionieren muss. Deshalb kombinieren wir Organisation, Technik und praktische Erfahrung.",
         items: [
