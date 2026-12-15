@@ -2,6 +2,7 @@ export const contact = {
   phone: "+49 (0) 2238 9356034",
   phoneHref: "tel:+4922389356034",
   email: "kontakt@makopa.de",
+  rentalEmail: "vermietung@makopa.de",
   street: "Ringstraße 66",
   city: "51371 Leverkusen",
   address: "Ringstraße 66, 51371 Leverkusen",

@@ -1,9 +1,56 @@
 import { ServicePage } from "@/components/site/service-page";
+import { generalRentalInquiryHref } from "@/lib/rentals";
 import { getBusinessArea } from "@/lib/site-data";
 
-export default function VermietungPage() {
+import { getPayload } from "payload";
+import type { Rental } from "@/payload-types";
+import config from "@payload-config";
+import { RentalCatalog } from "@/components/rentals/rental-catalog";
+
+// Stock is operational data: each request reads the latest published state.
+export const dynamic = "force-dynamic";
+
+export default async function VermietungPage() {
+  let items: Rental[] = [];
+  let unavailable = false;
+  try {
+    const payload = await getPayload({ config });
+    const { docs } = await payload.find({
+      collection: "rentals",
+      overrideAccess: false,
+      depth: 1,
+      sort: ["sortOrder", "title"],
+      pagination: false,
+    });
+    items = docs;
+  } catch (error) {
+    console.error(
+      "Mietkatalog konnte nicht geladen werden",
+      error instanceof Error
+        ? {
+            name: error.name,
+            code: "code" in error ? error.code : undefined,
+            cause: error.cause instanceof Error ? error.cause.name : undefined,
+            message: error.message
+              .split("\n")[0]
+              ?.replace(/postgres(ql)?:\/\/[^\s]+/gi, "[Datenbank]"),
+          }
+        : "Unbekannter Fehler",
+    );
+    unavailable = true;
+  }
+
   return (
     <ServicePage
+      catalog={
+        items.length || unavailable ? (
+          <RentalCatalog
+            preview={process.env.VERCEL_ENV === "preview"}
+            items={items}
+            unavailable={unavailable}
+          />
+        ) : null
+      }
       area={getBusinessArea("vermietung")}
       hero={{
         intro:
@@ -107,6 +154,7 @@ export default function VermietungPage() {
           },
         ],
       }}
+      contactHref={generalRentalInquiryHref}
       contactText="Sie möchten Ihre Baustelle effizient und strukturiert aufsetzen? Sprechen Sie uns an — wir unterstützen Sie von der Planung bis zur Umsetzung."
       contactImage={{
         src: "/images/baugrube-bagger.jpg",

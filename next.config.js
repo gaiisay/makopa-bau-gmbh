@@ -3,12 +3,21 @@
  * for Docker builds.
  */
 import "./src/env.js";
+import { withPayload } from "@payloadcms/next/withPayload";
 
 /** @type {import("next").NextConfig} */
 const config = {
   poweredByHeader: false,
   async headers() {
     return [
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/:path*",
         headers: [
@@ -34,4 +43,4 @@ const config = {
   },
 };
 
-export default config;
+export default withPayload(config);

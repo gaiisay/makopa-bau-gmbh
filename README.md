@@ -1,3 +1,7 @@
+## Vermietung
+
+[Payload einrichten, Angebote pflegen und Deployment vorbereiten](docs/vermietung.md).
+
 ## SEO und Sichtbarkeit
 
 Analyse, umgesetzte Verbesserungen und nächste Schritte für Google und KI-Suchen: [SEO-Review](docs/seo-review.md).

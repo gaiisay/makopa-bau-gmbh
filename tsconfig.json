@@ -31,6 +31,7 @@
     "incremental": true,
     /* Path Aliases */
     "paths": {
+      "@payload-config": ["./src/payload.config.ts"],
       "@/*": [
         "./src/*"
       ]

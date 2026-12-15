@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
     <main>
       <PageHero
         size="compact"
-        eyebrow="Stand: 10. Dezember 2026"
+        eyebrow="Stand: 14. Dezember 2026"
         title="Datenschutzerklärung"
       />
       <Container className="py-16 md:py-24">
@@ -89,17 +89,82 @@ export default function DatenschutzPage() {
                 </a>
                 .
               </p>
+              <h3>Mietkatalog und Produktbilder</h3>
+              <p>
+                Für den Mietkatalog ruft unser Server die veröffentlichten
+                Angebote aus einer PostgreSQL-Datenbank bei Neon in der Region Frankfurt am Main ab. Die Produktbilder
+                stellen wir über Vercel Blob bereit. Beim Abruf der Bilder
+                verarbeitet Vercel die oben genannten Verbindungsdaten. Für die
+                Suche und die Filter im Katalog ist kein Kundenkonto erforderlich.
+                Ihr Browser filtert die geladenen Angebote direkt auf Ihrem Gerät.
+                Wir speichern Ihre Suchbegriffe nicht in der Mietdatenbank.
+              </p>
+              <h3>Verwaltung der Mietangebote</h3>
+              <p>
+                Für berechtigte Mitarbeitende nutzen wir Payload CMS. Unser
+                Datenbankdienstleister speichert dafür Kontodaten wie
+                E-Mail-Adresse, Rolle, Passwortprüfwert und Sitzungsdaten sowie
+                die Zuordnung von Änderungen zum bearbeitenden Konto.
+                Diese Daten dienen der Zugangskontrolle und der
+                Nachvollziehbarkeit von Änderungen (Art. 6 Abs. 1 lit. f DSGVO).
+                Für die Anmeldung wird ein technisch erforderliches
+                Sitzungscookie gesetzt (§ 25 Abs. 2 Nr. 2 TDDDG). Im
+                Verwaltungsbereich sind Web-Analytics und Session-Replays
+                deaktiviert.
+              </p>
+              <p>
+                Wir benötigen die Kontodaten für die Dauer der
+                Zugangsberechtigung. Die Änderungshistorie umfasst bis zu
+                30 Versionen je Angebot. Bei der Pflege über Codex (OpenAI)
+                werden die dort eingegebenen Anweisungen und die abgerufenen
+                Artikel- und Bestandsdaten verarbeitet. Die Schnittstelle hat
+                keinen Zugriff auf das Postfach für Mietanfragen. Der Besuch
+                des Katalogs löst keine Anfrage an Codex aus.
+              </p>
             </section>
             <section aria-labelledby="kontakt" className="space-y-3">
-              <h2 id="kontakt">3. Kontakt per E-Mail oder Telefon</h2>
+              <h2 id="kontakt">3. Kontakt und Mietanfragen</h2>
               <p>
                 Wenn Sie uns kontaktieren, verarbeiten wir Ihre mitgeteilten
                 Kontaktdaten, den Inhalt Ihrer Anfrage und gegebenenfalls
                 weitere Angaben zu Ihrem Bauvorhaben. Die Verarbeitung dient der
-                Bearbeitung und Beantwortung Ihrer Anfrage. Die Website enthält
-                kein eigenes Kontaktformular; E-Mail-Links öffnen Ihr
-                E-Mail-Programm.
+                Bearbeitung und Beantwortung Ihrer Anfrage. E-Mail-Links öffnen Ihr E-Mail-Programm.
               </p>
+              <h3>Mietanfragen</h3>
+              <p>
+                Das Anfrageformular übermittelt uns das gewählte Gerät oder
+                Ihren Mietbedarf, Zeitraum, Menge, Abholung oder Lieferung,
+                gegebenenfalls den Lieferort, Ihren Namen, Ihre E-Mail-Adresse,
+                Telefonnummer und Ihre Nachricht. Wir benötigen diese Angaben,
+                um die Verfügbarkeit zu prüfen und Ihnen ein Angebot zu machen.
+                Wir senden die Anfrage über die IONOS SE an{" "}
+                <a href="mailto:vermietung@makopa.de">vermietung@makopa.de</a>{" "}
+                und eine Eingangsbestätigung an Ihre E-Mail-Adresse. Eine
+                Reservierung erfolgt dadurch nicht. Für die Aufbewahrung der
+                E-Mails gelten die unten genannten Kriterien. Weitere Informationen
+                finden Sie in den{" "}
+                <a href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/" rel="noreferrer">
+                  Datenschutzhinweisen von IONOS
+                </a>.
+              </p>
+              <p>
+                Die Formularinhalte werden nicht als Mietanfrage in der
+                Datenbank gespeichert. Zum Schutz vor automatisiertem
+                Massenversand verarbeiten wir auf Grundlage von Art. 6 Abs. 1
+                lit. f DSGVO pseudonymisierte Kennungen aus IP- und
+                E-Mail-Adresse sowie Anfragezähler. Die Zähler gelten für
+                15 Minuten. Abgelaufene Einträge löschen wir beim nächsten
+                Versandversuch. Das Formular ist von Sitzungsaufzeichnungen
+                ausgeschlossen.
+              </p>
+              <p>
+                Wenn berechtigte Personen ihr Passwort für die Verwaltung
+                zurücksetzen lassen, verarbeitet der dafür eingesetzte
+                E-Mail-Dienst die Empfängeradresse, den Rücksetzlink und die
+                für den Versand erforderlichen Verbindungsdaten. Dies dient der
+                Wiederherstellung des Kontozugangs (Art. 6 Abs. 1 lit. f DSGVO).
+              </p>
+              <h3>Rechtsgrundlagen und Speicherdauer für Anfragen</h3>
               <p>
                 Bei Anfragen zu einem Vertrag oder vorvertraglichen Maßnahmen
                 gilt Art. 6 Abs. 1 lit. b DSGVO. Sonstige Anfragen bearbeiten

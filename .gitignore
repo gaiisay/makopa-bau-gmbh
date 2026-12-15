@@ -44,3 +44,7 @@ yarn-error.log*
 
 # idea files
 .idea
+# Local rental development and uploads
+/.local/
+/media/
+.env*

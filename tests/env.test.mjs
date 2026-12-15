@@ -13,6 +13,8 @@ function validate(overrides) {
         ...process.env,
         SKIP_ENV_VALIDATION: "",
         NODE_ENV: "production",
+        DATABASE_URL: "postgres://test:test@localhost:5432/makopa_test",
+        PAYLOAD_SECRET: "test-secret-not-for-production-123456789",
         NEXT_PUBLIC_POSTHOG_KEY: "",
         NEXT_PUBLIC_POSTHOG_HOST: "",
         NEXT_PUBLIC_POSTHOG_DISABLED: "false",
@@ -48,4 +50,11 @@ test("production requires valid credentials for the disclosed EU region", () => 
       .status,
     0,
   );
+});
+
+test("production requires CMS database and a sufficiently long secret", () => {
+  const analytics = { NEXT_PUBLIC_POSTHOG_DISABLED: "true" };
+  assert.notEqual(validate({ ...analytics, DATABASE_URL: "" }).status, 0);
+  assert.notEqual(validate({ ...analytics, PAYLOAD_SECRET: "" }).status, 0);
+  assert.notEqual(validate({ ...analytics, PAYLOAD_SECRET: "short" }).status, 0);
 });

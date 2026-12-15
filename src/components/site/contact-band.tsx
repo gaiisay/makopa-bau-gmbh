@@ -5,6 +5,7 @@ import { SiteImage } from "./site-image";
 
 type ContactBandProps = {
   placement: string;
+  href?: string;
   title?: string;
   text?: string;
   image?: { src: string; alt: string };
@@ -17,6 +18,7 @@ const defaultImage = {
 
 export function ContactBand({
   placement,
+  href = "/kontakt",
   title = "Lassen Sie uns über Ihr Projekt sprechen",
   text = "Kontaktieren Sie uns für eine kostenlose und unverbindliche Beratung. Wir freuen uns auf Ihre Anfrage.",
   image = defaultImage,
@@ -34,7 +36,7 @@ export function ContactBand({
             </p>
             <div className="grid gap-3 sm:flex sm:flex-wrap">
               <ButtonLink
-                href="/kontakt"
+                href={href}
                 arrow
                 event={{
                   name: "contact_cta_clicked",

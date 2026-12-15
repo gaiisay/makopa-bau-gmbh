@@ -25,6 +25,7 @@ export type ServiceGroup = {
 export type GalleryImage = { src: string; alt: string; caption: string };
 
 type ServicePageProps = {
+  catalog?: React.ReactNode;
   area: BusinessArea;
   hero: {
     intro: string;
@@ -38,6 +39,7 @@ type ServicePageProps = {
     text?: string;
     items: { title: string; description: string }[];
   };
+  contactHref?: string;
   contactText: string;
   /** Foto im Kontakt-Band, falls das Standardfoto schon in der Galerie steht. */
   contactImage?: { src: string; alt: string };
@@ -112,11 +114,13 @@ function GalleryFigure({
 }
 
 export function ServicePage({
+  catalog,
   area,
   hero,
   groups,
   gallery,
   approach,
+  contactHref = "/kontakt",
   contactText,
   contactImage,
 }: ServicePageProps) {
@@ -132,7 +136,7 @@ export function ServicePage({
         actions={
           <>
             <ButtonLink
-              href="/kontakt"
+              href={contactHref}
               arrow
               event={{
                 name: "contact_cta_clicked",
@@ -141,13 +145,14 @@ export function ServicePage({
             >
               {hero.ctaLabel}
             </ButtonLink>
-            <ButtonLink href={`#${groups[0]?.id}`} variant="outlineDark">
-              Unsere Leistungen
+            <ButtonLink href={catalog ? "#mietkatalog" : `#${groups[0]?.id}`} variant="outlineDark">
+              {catalog ? "Zum Mietkatalog" : "Unsere Leistungen"}
             </ButtonLink>
           </>
         }
       />
 
+      {catalog}
       {groups.map((group, index) => (
         <section
           key={group.id}
@@ -262,6 +267,7 @@ export function ServicePage({
 
       <ContactBand
         placement={`${area.slug}_consultation`}
+        href={contactHref}
         text={contactText}
         image={contactImage}
       />

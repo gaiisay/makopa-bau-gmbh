@@ -1,4 +1,5 @@
 import type { PostHog } from "posthog-js";
+import { isPublicAnalyticsPath } from "./analytics-scope";
 import {
   getConsent,
   initializeConsent,
@@ -47,6 +48,11 @@ function clearAnalyticsStorage() {
   }
 }
 async function applyConsent() {
+  if (!isPublicAnalyticsPath(location.pathname)) {
+    instance?.opt_out_capturing();
+    instance?.stopSessionRecording();
+    return;
+  }
   const consent = getConsent();
   if (
     instance &&
@@ -71,7 +77,11 @@ async function applyConsent() {
     const { default: posthog } = await import("posthog-js");
     // Consent may change while the SDK chunk downloads.
     const latest = getConsent();
-    if (!latest?.analytics && !latest?.replay) return;
+    if (
+      !isPublicAnalyticsPath(location.pathname) ||
+      (!latest?.analytics && !latest?.replay)
+    )
+      return;
     active = latest;
     instance = posthog;
     posthog.init(key!, {
@@ -113,6 +123,7 @@ async function applyConsent() {
         captureCanvas: { recordCanvas: false },
       },
       before_send(event) {
+        if (!isPublicAnalyticsPath(location.pathname)) return null;
         const allowed = getConsent();
         if (event?.event === "$snapshot") return allowed?.replay ? event : null;
         return allowed?.analytics ? event : null;
@@ -128,6 +139,7 @@ async function applyConsent() {
   }
 }
 export function initializeAnalyticsConsent() {
+  if (!isPublicAnalyticsPath(location.pathname)) return;
   if (initialized) return;
   initialized = true;
   initializeConsent();

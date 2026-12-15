@@ -1,0 +1,7 @@
+.local/
+media/
+.env
+.env.*
+.claude/
+t3.json
+*.tsbuildinfo

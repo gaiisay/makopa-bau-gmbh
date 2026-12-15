@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomePageContent } from "@/app/home-page-content";
+import { HomePageContent } from "./home-page-content";
 import { createMetadata, pageSeo } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata(pageSeo.home);
