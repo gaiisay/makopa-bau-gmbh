@@ -5,7 +5,7 @@ import { sql } from "@payloadcms/db-postgres";
 import type { Payload } from "payload";
 import { z } from "zod";
 import type { Rental, User } from "../payload-types";
-import { validateStock } from "../lib/rentals";
+import { rentalCategories, validateStock } from "../lib/rentals";
 
 const text = z.string().trim().min(1).max(4000);
 const code = text.max(100);
@@ -13,7 +13,9 @@ const money = z.number().min(0).multipleOf(0.01).nullable();
 const fields = z
   .object({
     title: text,
-    category: z.enum(["equipment", "site", "accessories"]),
+    category: z.enum(
+      Object.keys(rentalCategories) as (keyof typeof rentalCategories)[],
+    ),
     description: text,
     rentalTerms: text,
     totalQuantity: z.int().positive(),
@@ -71,10 +73,7 @@ async function run(action: () => Promise<unknown>) {
   }
 }
 
-export function rentalServer(
-  payload: Payload,
-  account: Pick<User, "id" | "email">,
-) {
+function rentalServer(payload: Payload, account: Pick<User, "id" | "email">) {
   const server = new McpServer({ name: "makopa-vermietung", version: "1.0.0" });
   // The single website account only acts as a rental editor in this channel.
   const user = {

@@ -4,7 +4,7 @@ export const rentalCategories = {
   accessories: "Zubehör",
 } as const;
 
-export type Stock = {
+type Stock = {
   availabilityMode: "stock" | "on_request";
   totalQuantity: number;
   availableQuantity: number;

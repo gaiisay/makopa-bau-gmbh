@@ -3,7 +3,7 @@
 Quelle: `~/Downloads/Makopa.de redesign mockups/Makopa Homepage Redesign.dc.html`.
 Das Mockup deckt **nur die Startseite, die Navigation und den Footer** ab. Alle anderen Seiten werden aus denselben Bausteinen abgeleitet.
 
-Branch: `redesign`
+Archivierter Plan. Das Redesign ist in `main` enthalten.
 
 ---
 
@@ -63,7 +63,7 @@ Quelle: `~/Downloads/HiDrive-Fotos` (24 Fotos). Alle Fotos sind auf max. 2000 px
 
 **Baustellenmanagement**: Hero `baustelle-geruest.jpg` · Organisation `baustellenorganisation.jpg` · Arbeitsschutz `bodenschutz.jpg` (Schutzplatten) · Projektspezifische Konzepte / Staubschutz `staubschutzwand.jpg`
 
-**Erdarbeiten & Außenanlagen**: Hero `baugrube-bagger.jpg` · Erdarbeiten/Baugruben `erdarbeiten-graben.jpg`, `aussenanlage-absteckung.jpg`, `rodung-bagger.jpg` · Entwässerung `entwaesserung.jpg` · Pflaster & Wege `pflaster-einfahrt.jpg`, `pflaster-panorama.jpg` (breites Bannerbild), `rasengitter.jpg`, `kiesflaeche.jpg` · Treppen/Wegebau `treppe-blockstufen.jpg`, `treppe-weg.jpg` · Terrassen & Pflanzarbeiten `terrasse-bepflanzung.jpg`, `garten-fertigstellung.jpg`
+**Erdarbeiten & Außenanlagen**: Hero `baugrube-bagger.jpg` · Erdarbeiten/Baugruben `erdarbeiten-graben.jpg`, `aussenanlage-absteckung.jpg`, `rodung-bagger.jpg` · Entwässerung `entwaesserung.jpg` · Pflaster & Wege `pflaster-einfahrt.jpg`, `pflaster-panorama.jpg` (breites Bannerbild), `rasengitter.jpg` · Treppen/Wegebau `treppe-blockstufen.jpg` · Terrassen & Pflanzarbeiten `terrasse-bepflanzung.jpg`, `garten-fertigstellung.jpg`
 
 **Speziallösungen / Abbruch**: Hero `abbruch-bagger-hero.jpg` · Rückbau `rueckbau-maschinen.jpg` · Speziallösungen `staubschutzwand.jpg`
 
@@ -158,8 +158,6 @@ Quelle: `~/Downloads/HiDrive-Fotos` (24 Fotos). Alle Fotos sind auf max. 2000 px
 
 ## 4. Reihenfolge & Commits
 
-Ein Commit pro Phase (0 → 7) auf `redesign`. Nach Phase 2 lohnt sich ein Vercel-Preview-Deploy zur Abstimmung mit dem Kunden, bevor die Unterseiten folgen.
-
 | Phase | Dateien (Kern) | Aufwand |
 |---|---|---|
 | 0 Fundament | `globals.css`, `layout.tsx`, `layout-shell.tsx`, `components/site/*` | mittel |
@@ -175,7 +173,7 @@ Ein Commit pro Phase (0 → 7) auf `redesign`. Nach Phase 2 lohnt sich ein Verce
 
 ## 5. Umsetzungsstand
 
-Alle Phasen 0–7 sind auf dem Branch `redesign` umgesetzt (ein Commit pro Phase).
+Die Phasen 0 bis 7 sind abgeschlossen.
 
 Abweichungen vom Plan:
 - **Button-Teal**: `#2B756E` statt `#2E7D76`. `#2E7D76` erreicht auf Off-White `#F4F4F2` nur 4,4 : 1, `#2B756E` schafft 4,9 : 1 (Weiß 5,4 : 1). Hover wird dunkler (`#22605A`) statt heller, damit auch der Hover-Zustand AA erfüllt.

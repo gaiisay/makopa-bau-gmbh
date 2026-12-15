@@ -1,4 +1,4 @@
-# Vermietung – erste Version
+# Vermietung
 
 ## Umfang
 
@@ -7,7 +7,7 @@
 - `/vermietung/anfrage`: allgemeine oder artikelbezogene Anfrage. Der Server prüft Angaben und Artikel, versendet zuerst an das Vermietungspostfach und anschließend eine Bestätigung ohne Freitext an den Kunden. Antworten auf die erste Mail gehen an den Kunden. Eine Bestätigung ist keine Reservierung.
 - Der Missbrauchsschutz begrenzt den Versand pro 15 Minuten auf drei Anfragen je E-Mail-Adresse und zehn je IP-Adresse. Nur pseudonymisierte Zähler werden gespeichert. Die Migration `20261214_130000_inquiry_limits` ist dafür erforderlich.
 - Verfügbarkeit ist eine aktuelle Bestandsauskunft, keine Verfügbarkeitsprüfung für einen zukünftigen Zeitraum. Telefonische Vermietungen, Wartung und Eigenbedarf müssen im verfügbaren Bestand berücksichtigt werden.
-- Beispielangebote werden ausdrücklich gekennzeichnet und können nur in einer Vorschau angefragt werden. Ohne veröffentlichte Einträge bleibt die bisherige Leistungsseite unverändert, bei Datenbankfehlern ein verständlicher Hinweis.
+- Beispielangebote werden ausdrücklich gekennzeichnet und können nur in einer Vorschau angefragt werden. Ohne veröffentlichte Einträge bleibt der Katalog ausgeblendet. Besucher können trotzdem eine allgemeine Mietanfrage stellen. Bei Datenbankfehlern erscheint ein Hinweis.
 
 ## Lokal starten
 
@@ -80,10 +80,11 @@ Der Verwaltungsbereich ist von PostHog-Analytics und Sitzungsaufzeichnungen ausg
 
 - `src/payload.config.ts`: PostgreSQL, deutsche Verwaltung, Uploads und Typgenerierung.
 - `src/cms/collections.ts`: Benutzer, Bilder und Mietangebote einschließlich Rechte- und Datenprüfungen.
-- `src/lib/rentals.ts`: Verfügbarkeitsanzeige, Formatierung und Anfragevorlage.
+- `src/lib/rentals.ts`: Verfügbarkeitsanzeige, Formatierung und Links zum Anfrageformular.
+- `src/lib/inquiry-email.ts` erstellt die E-Mails für das Vermietungspostfach und die Eingangsbestätigung.
 - `src/components/rentals/rental-catalog.tsx`: Suche, Filter und Angebotskarten.
 - `src/app/(frontend)/vermietung/page.tsx`: serverseitige öffentliche Abfrage mit `overrideAccess: false`. Die Route liest bei jedem Aufruf den aktuellen Stand, ohne dauerhaften Seitencache.
-- `src/migrations`: initiale PostgreSQL-Migration, einschließlich Payload-Systemtabellen.
+- `src/migrations`: PostgreSQL-Migrationen einschließlich der Payload-Systemtabellen.
 
 Ein Mietangebot fasst in V1 identische, austauschbare Artikel zusammen. Einzelgeräte mit eigener Historie und Kennung sowie zeitbezogene Belegungen sind Erweiterungen.
 
@@ -100,7 +101,7 @@ url = "https://www.makopa.de/api/mcp"
 bearer_token_env_var = "MAKOPA_PAYLOAD_MCP_TOKEN"
 ```
 
-3. Vor dem Livegang mit separater Vorschau-URL und Testdaten prüfen. Beispiel: „Suche die Rüttelplatte und zeig mir, was sich ändert, wenn ein Gerät zurückkommt.“ Dann die Vorschau bestätigen und den Bestand in Payload kontrollieren.
+3. Die Verbindung mit einer Leseanfrage prüfen, etwa „Zeige mir alle Mietangebote“. Schreibtests mit Beispieldaten nur in einer separaten Testumgebung durchführen.
 
 Codex kann Angebote und Bilder suchen, Entwürfe anlegen sowie Bestand, Preise, Texte, Bedingungen, Bildzuordnung und Veröffentlichung ändern. Neue Fotos zuerst in Payload hochladen. Für bestehende Artikel sind eine exakte Kennung und eine aktuelle Vorschau erforderlich. Codex ist angewiesen, die Freigabe im Chat einzuholen. Die Vorschau-ID prüft die Datenversion, eine separate menschliche Freigabe wird serverseitig nicht erzwungen. Keine Werkzeuge für Löschungen, Benutzer oder Einstellungen. Die Versionshistorie nennt „Codex“ als Quelle. Das Limit von 60 authentifizierten Anfragen pro Minute gilt je Serverinstanz.
 
@@ -114,13 +115,12 @@ Anleitungen für Marc: [Schnellstart](../output/pdf/Makopa-Schnellstart.pdf) und
 
 ## Optionale neue Vercel-Vorschau
 
-Es gibt derzeit keine angebundene Preview-Datenbank. Automatische Preview-Builds dieses Zweigs benötigen eine eigene Konfiguration. Die folgenden Schritte gelten nur für eine erneute Einrichtung.
+Es gibt derzeit keine angebundene Preview-Datenbank. Preview-Builds benötigen eine eigene Konfiguration. Die folgenden Schritte gelten nur für eine erneute Einrichtung.
 
-
-- Im bestehenden Vercel-Projekt die Variablen auf **Preview** und den Zweig `feat/vermietung-v2` begrenzen. Den Zugriff auf die Vorschau auf die vorgesehenen Tester beschränken.
+- Im bestehenden Vercel-Projekt die Variablen auf **Preview** und den jeweiligen Testbranch begrenzen. Den Zugriff auf die Vorschau auf die vorgesehenen Tester beschränken.
 - Eigene leere PostgreSQL-Datenbank verwenden. Mit ihrer direkten URL als `DATABASE_URL` lokal `pnpm cms:migrate` ausführen und ein separates Testkonto mit `pnpm cms:bootstrap` anlegen. Das Startpasswort nur für diesen Schritt verwenden. Keine Kopie von Produktivdaten verwenden.
 - In Vercel den Pooler als `DATABASE_URL`, ein neues `PAYLOAD_SECRET`, einen getrennten Blob-Store mit `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_DB_PUSH=false` und `NEXT_PUBLIC_POSTHOG_DISABLED=true` setzen. `CMS_SERVER_URL` für automatische Vorschau-URLs weglassen.
-- Für eine Vorschau ohne E-Mail-Versand alle SMTP-Variablen weglassen. Bei `VERCEL_ENV=preview` blockiert dann ein eigener Adapter den Versand, ohne den Mailinhalt auszugeben. Für einen Versandtest das separate Testpostfach konfigurieren und die Vorschau erneut bauen.
+- Für eine Vorschau ohne E-Mail-Versand alle SMTP-Variablen weglassen. Bei `VERCEL_ENV=preview` blockiert dann ein eigener Adapter den Versand, ohne den Mailinhalt auszugeben. Ein anderes SMTP-Konto ändert nur den Versandweg. Mit aktivem SMTP geht die Anfrage auch in der Vorschau an `vermietung@makopa.de` und die Bestätigung an die eingegebene Adresse. Für isolierte Tests einen SMTP-Dienst nutzen, der ausgehende Nachrichten abfängt.
 - Bei IONOS Mail Basic/Business: `SMTP_HOST=smtp.ionos.de`, `SMTP_PORT=465`, `SMTP_USER` und `SMTP_FROM` identisch auf die vollständige Absenderadresse setzen. `SMTP_PASSWORD` gehört ausschließlich in die geschützte Umgebung. [IONOS-Serverdaten](https://www.ionos.de/hilfe/e-mail/allgemeine-themen/serverinformationen-fuer-imap-pop3-und-smtp/).
 - Mit `acct` den Kontext prüfen, über `vercel` eine Vorschau deployen. Anmeldung, Upload, Veröffentlichung, Bestandsänderung und Formular prüfen. Ohne Einträge bleibt der Katalog ausgeblendet. Für den Codex-Test einen eigenen Vorschauzugang verwenden.
 
@@ -144,10 +144,12 @@ Migrationen einmal kontrolliert gegen die Zieldatenbank ausführen. `pnpm build`
 
 ## Prüfungen
 
+Für einen lokalen Build ohne E-Mail-Versand die oben beschriebene Entwicklungsdatenbank verwenden und `SMTP_HOST`, `SMTP_USER` und `SMTP_PASSWORD` leer lassen. Der Vorschaumodus gilt hier nur für den Build.
+
 ```bash
 pnpm check
 pnpm test
-pnpm build
+VERCEL_ENV=preview pnpm build
 ```
 
 Für die Integrationstests eine **separate, leere** PostgreSQL-Datenbank anlegen, deren Name auf `_test` endet. Beispiele für die lokale native Instanz:
